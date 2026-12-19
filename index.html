@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="canopy">
+  <title>都達賽德克語（東部）第一階（第1–10課）互動學習與備課工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700&family=Noto+Sans+TC:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series & 9-color swatches (grounded in Canopy + L10 kluwan rakaw) */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Kluwan rakaw semantic swatches for Lesson 10 color explorer */
+      --swatch-red: #b83230;
+      --swatch-orange: #c96828;
+      --swatch-yellow: #c89d28;
+      --swatch-green: #366948;
+      --swatch-blue: #325e84;
+      --swatch-purple: #6b4c82;
+      --swatch-white: #f7f4ee;
+      --swatch-black: #242925;
+      --swatch-brown: #6f492d;
+
+      /* Semantic */
+      --positive: #2b6a42;
+      --warning: #9c6117;
+      --focus: #366948;
+
+      /* Fonts (Non-Latin primary family first) */
+      --font-headline: 'Noto Sans TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-latin: 'Literata', 'Nunito Sans', serif;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Type scale (all important text >= 16px) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+      --headline-size: clamp(1.3125rem, 1.15rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.98rem + 0.15vw, 1.0625rem);
+      --label-size: 1rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.1);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --focus-ring: 3px solid var(--focus);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: var(--body-size);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: var(--space-md);
+      top: -120px;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      z-index: 100;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: var(--space-md);
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Privacy Banner */
+    .hero-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 70ch;
+    }
+
+    /* Quick Jump Nav */
+    .workshop-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .is-leaf-highlight .kpi-label {
+      color: var(--on-primary-container);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .kpi-caption {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .is-leaf-highlight .kpi-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Almanac 10-Lesson Curriculum Strip (Canopy Signature) */
+    .almanac-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .almanac-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .almanac-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .almanac-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .legend-u1 { background: var(--tertiary-container); }
+    .legend-u2 { background: var(--primary-container); }
+    .legend-u3 { background: var(--surface-container-high); }
+    .legend-active { background: var(--primary); }
+
+    .almanac-cells {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(96px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .almanac-btn {
+      min-height: 48px;
+      min-width: 44px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-weight: 700;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .almanac-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+    .almanac-btn.u1 { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .almanac-btn.u2 { background: var(--primary-container); color: var(--on-primary-container); }
+    .almanac-btn.u3 { background: var(--surface-container-high); color: var(--on-surface); }
+    .almanac-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .almanac-btn-sub {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Timing Comparison Panel (120m vs 80m) */
+    .timing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .time-bar-row {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .time-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+    .time-bar-track {
+      display: flex;
+      height: 36px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-high);
+    }
+    .time-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0 var(--space-xs);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-prep { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .seg-peak { background: var(--primary); color: var(--on-primary); }
+    .seg-game { background: var(--data-4); color: var(--on-primary); }
+    .seg-culture { background: var(--data-3); color: var(--on-primary); }
+
+    /* Filter & Search Bar */
+    .filter-toolbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 340px);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .search-input-wrap {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    /* 20-Session Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-soft);
+    }
+    table.curriculum-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    .curriculum-table thead {
+      background: var(--surface-container);
+    }
+    .curriculum-table th {
+      padding: var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    .curriculum-table td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    .curriculum-table tr:hover td {
+      background: var(--background);
+    }
+    .unit-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .unit-tag.u1 { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .unit-tag.u2 { background: var(--primary-container); color: var(--on-primary-container); }
+    .unit-tag.u3 { background: var(--surface-container-high); color: var(--on-surface); }
+
+    .session-check-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .session-toggle-btn {
+      min-height: 44px;
+      min-width: 120px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .session-toggle-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Lesson Stage (聽一聽 + 學一學) */
+    .lesson-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stage-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lesson-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .lesson-seediq-title {
+      font-family: var(--font-latin);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .lesson-zh-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .scene-illustration {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border-soft);
+    }
+    .scene-illustration svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+    }
+
+    /* Dialogue Lines */
+    .dialogue-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dialogue-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .dialogue-item.is-speaking {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .dialogue-seediq {
+      font-family: var(--font-latin);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dialogue-zh {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 2px 0 0 0;
+    }
+    .speaker-pill {
+      display: inline-block;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-right: var(--space-xs);
+    }
+
+    /* Live Pronunciation / Beat Bar */
+    .pronounce-bar {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 56px;
+    }
+    .syllable-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .syllable-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .syllable-chip.is-beat {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: scale(1.06);
+    }
+
+    /* Flashcards (學一學點讀卡) */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      min-height: 120px;
+      min-width: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .flashcard[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .flashcard-word {
+      font-family: var(--font-latin);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .flashcard-meaning {
+      font-size: var(--body-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .flashcard-related {
+      font-size: 1rem;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .flashcard-note {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      border-top: var(--border-soft);
+      padding-top: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Lesson Patterns & Culture Box */
+    .pattern-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--tertiary);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Activity Lab (Section 3) */
+    .activity-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .activity-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .action-card {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      min-height: 88px;
+      min-width: 44px;
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+    .action-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* 9-Color Swatches */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .color-chip-btn {
+      min-height: 64px;
+      min-width: 44px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      text-align: left;
+    }
+    .color-chip-btn.is-target {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      flex-shrink: 0;
+    }
+
+    /* Challenge Quiz Panel (Stage 1-3) */
+    .challenge-stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-card {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stage-card.is-passed {
+      border-color: var(--positive);
+      background: var(--primary-container);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Culture & Grammar Cards (Section 4) */
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .culture-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .culture-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .compare-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+    .name-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .name-chip {
+      background: var(--background);
+      border: var(--border-soft);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-latin);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .workshop-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .lesson-stage {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-header, .stage-panel, .activity-stage, .culture-card {
+        padding: var(--space-md);
+      }
+      .compare-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要學習區</a>
+
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="hero-top-meta">
+        <span class="kicker">
+          <i data-lucide="sprout" aria-hidden="true"></i>
+          十二年國教本土語文｜國小一年級 3–4 人合作小組 × 授課教師共備工作坊
+        </span>
+        <span class="privacy-pill">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          免登入・不蒐集任何學生個資
+        </span>
+      </div>
+      <h1>都達賽德克語（東部）第一階（第1–10課）互動學習與備課工作坊</h1>
+      <p class="hero-subtitle">
+        統整《Kari Seejiq Tuda 學習手冊第 1 階》、《教師手冊第 1 階》及第 1–10 課素養導向教案（謝秋生老師編製），將 3 大單元、20 節課堂流程（800 分鐘）、情境課文、單字點讀卡、教室遊戲與族群文化語法整合於同一頁面。
+      </p>
+      <nav class="workshop-nav" aria-label="工作坊章節導覽">
+        <a class="nav-pill" href="#sec-curriculum">
+          <i data-lucide="map" aria-hidden="true"></i> 單元地圖與 20 節流程
+        </a>
+        <a class="nav-pill" href="#sec-lesson-stage">
+          <i data-lucide="book-open" aria-hidden="true"></i> 聽一聽＆點讀卡工作台
+        </a>
+        <a class="nav-pill" href="#sec-activities">
+          <i data-lucide="gamepad-2" aria-hidden="true"></i> 教案特色活動與期末闖關
+        </a>
+        <a class="nav-pill" href="#sec-culture">
+          <i data-lucide="sparkles" aria-hidden="true"></i> 文化與語法提醒
+        </a>
+        <a class="nav-pill" href="#sec-vocab-index">
+          <i data-lucide="search" aria-hidden="true"></i> 全冊生詞索引
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="section-block">
+      <!-- KPI CARDS -->
+      <section aria-label="課程規格總覽" class="kpi-grid">
+        <article class="card">
+          <div class="kpi-label">COURSE MAP｜學習架構</div>
+          <p class="kpi-value">10 課 / 3 大單元</p>
+          <p class="kpi-caption">上學去（L1–3）、我的朋友（L4–6）、在教室裡（L7–10）</p>
+        </article>
+        <article class="card is-leaf-highlight">
+          <div class="kpi-label">CLASSROOM PACING｜實務總時數</div>
+          <p class="kpi-value">800 分鐘（20 節）</p>
+          <p class="kpi-caption">每課 2 節 × 40 分＝80 分（原教師手冊建議 120 分/課）</p>
+        </article>
+        <article class="card">
+          <div class="kpi-label">LEXICON｜詞彙與顏色</div>
+          <p class="kpi-value">44 核心詞 + 9 色</p>
+          <p class="kpi-caption">含 20+ 關聯詞、親子連名與原民會 113/10/21 書寫系統</p>
+        </article>
+        <article class="card">
+          <div class="kpi-label">WORKSHOP TRACKER｜備課檢核</div>
+          <p class="kpi-value" id="kpi-progress-text">0 / 20 節已完成</p>
+          <p class="kpi-caption">
+            <span id="kpi-challenge-text">期末闖關：0 / 3 關</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)" style="margin-top: 8px;">
+              重設進度
+            </button>
+          </p>
+        </article>
+      </section>
+
+      <!-- CANOPY ALMANAC CURRICULUM STRIP -->
+      <section class="almanac-strip" aria-labelledby="almanac-heading">
+        <div class="almanac-header">
+          <span class="almanac-title" id="almanac-heading">
+            第一階 10 課課程節奏條（點擊課別直接切換下方「聽一聽＆點讀卡」工作台）
+          </span>
+          <div class="almanac-legend">
+            <span><span class="legend-dot legend-u1" aria-hidden="true"></span>單元一：上學去（L1–3）</span>
+            <span><span class="legend-dot legend-u2" aria-hidden="true"></span>單元二：我的朋友（L4–6）</span>
+            <span><span class="legend-dot legend-u3" aria-hidden="true"></span>單元三：在教室裡（L7–10）</span>
+            <span><span class="legend-dot legend-active" aria-hidden="true"></span>目前選取</span>
+          </div>
+        </div>
+        <div class="almanac-cells" id="almanac-strip-cells" role="group" aria-label="選擇第 1 至 10 課">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 1: UNIT MAP & 20-SESSION FLOW -->
+      <section id="sec-curriculum" class="section-block" aria-labelledby="sec1-title">
+        <div class="section-header">
+          <div>
+            <h2 id="sec1-title">一、第 1–10 課完整單元地圖與 20 節教學流程總覽</h2>
+            <p class="section-desc">
+              對照《教師手冊第 1 階》原建議 120 分鐘與《國小一年級素養導向教案》每課 2 節（80 分鐘）之時間配置，協助教師與合作小組掌握每節課 40 分鐘節奏。
+            </p>
+          </div>
+        </div>
+
+        <!-- 120m vs 80m Comparison Cards -->
+        <div class="timing-grid">
+          <article class="card">
+            <div class="kpi-label">單課時數差異說明（120 分鐘 → 80 分鐘）</div>
+            <p style="margin: 0 0 var(--space-sm) 0;">
+              <strong>《教師手冊第 1 階》原建議每課約 120 分鐘</strong>（約 3 節彈性時間）；為貼合國小一年級每節 <strong>40 分鐘</strong>的實務課表與低年級專注力曲線，教案調整為<strong>每課 2 節、合計 80 分鐘</strong>（全 10 課共 20 節＝800 分鐘），精簡重複講解、強化肢體與接龍遊戲。
+            </p>
+            <div class="time-bar-row">
+              <div class="time-bar-label">
+                <span>教師手冊原建議（每課 120 分鐘）</span>
+                <span>120 分</span>
+              </div>
+              <div class="time-bar-track" role="img" aria-label="教師手冊每課一百二十分鐘分配圖：單字教學三十分鐘、句型教學四十五分鐘、課文導入與看圖練習四十五分鐘">
+                <div class="time-seg seg-prep" style="width: 25%;">單字 30m</div>
+                <div class="time-seg seg-peak" style="width: 37.5%;">句型 45m</div>
+                <div class="time-seg seg-game" style="width: 37.5%;">課文/看圖 45m</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="kpi-label">教案實務雙節結構（第 1 節 40 分 ＋ 第 2 節 40 分）</div>
+            <p style="margin: 0 0 var(--space-sm) 0;">
+              <strong>第 1 節</strong>聚焦「引起動機、課文聽讀、核心單字認讀與描寫」；<strong>第 2 節</strong>聚焦「螺旋複習、句型對話、合作小組遊戲與文化融入」，並於第 20 節實施期末素養闖關。
+            </p>
+            <div class="time-bar-row">
+              <div class="time-bar-label">
+                <span>第 1 節：聽讀與詞彙（40 分鐘）</span>
+                <span>40 分</span>
+              </div>
+              <div class="time-bar-track" role="img" aria-label="第1節四十分鐘配置：引起動機七分鐘、課文聽一聽十五分鐘、單字學一學十三分鐘、綜合活動五分鐘">
+                <div class="time-seg seg-prep" style="width: 17.5%;">動機 7m</div>
+                <div class="time-seg seg-peak" style="width: 37.5%;">課文聽讀 15m</div>
+                <div class="time-seg seg-game" style="width: 32.5%;">單字 13m</div>
+                <div class="time-seg seg-culture" style="width: 12.5%;">收尾 5m</div>
+              </div>
+            </div>
+            <div class="time-bar-row">
+              <div class="time-bar-label">
+                <span>第 2 節：應用、遊戲與文化（40 分鐘）</span>
+                <span>40 分</span>
+              </div>
+              <div class="time-bar-track" role="img" aria-label="第2節四十分鐘配置：螺旋複習六分鐘、句型教學十五分鐘、看圖與接龍遊戲十二分鐘、文化語文知識七分鐘">
+                <div class="time-seg seg-prep" style="width: 15%;">複習 6m</div>
+                <div class="time-seg seg-peak" style="width: 37.5%;">句型 15m</div>
+                <div class="time-seg seg-game" style="width: 30%;">遊戲接龍 12m</div>
+                <div class="time-seg seg-culture" style="width: 17.5%;">文化 7m</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="filter-toolbar" role="region" aria-label="單元篩選與關鍵字搜尋">
+          <div class="filter-group">
+            <span class="input-label">依單元篩選課程與節次</span>
+            <div class="filter-buttons">
+              <button type="button" class="btn btn-secondary" aria-pressed="true" data-unit-filter="all" onclick="setUnitFilter('all')">
+                全部（第 1–10 課｜20 節）
+              </button>
+              <button type="button" class="btn btn-secondary" aria-pressed="false" data-unit-filter="1" onclick="setUnitFilter('1')">
+                單元一：上學去（L1–3）
+              </button>
+              <button type="button" class="btn btn-secondary" aria-pressed="false" data-unit-filter="2" onclick="setUnitFilter('2')">
+                單元二：我的朋友（L4–6）
+              </button>
+              <button type="button" class="btn btn-secondary" aria-pressed="false" data-unit-filter="3" onclick="setUnitFilter('3')">
+                單元三：在教室裡（L7–10）
+              </button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="input-label" for="global-search-input">搜尋課文、族語單字、活動或文化關鍵字</label>
+            <div class="search-input-wrap">
+              <input type="search" id="global-search-input" class="text-input" placeholder="例如：hawling、神祕袋、日語、kuxul" oninput="handleSearchChange(this.value)">
+              <button type="button" class="btn btn-secondary" onclick="clearSearch()" aria-label="清除搜尋條件">清除</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20-Session Curriculum Table -->
+        <div class="table-wrap">
+          <table class="curriculum-table">
+            <thead>
+              <tr>
+                <th scope="col">單元 / 課別</th>
+                <th scope="col">課名與主題</th>
+                <th scope="col">第 1 節（40 分）流程</th>
+                <th scope="col">第 2 節（40 分）流程與文化</th>
+                <th scope="col">合作小組節次檢核</th>
+                <th scope="col">前往工作台</th>
+              </tr>
+            </thead>
+            <tbody id="curriculum-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE LESSON STAGE (聽一聽 & 學一學) -->
+      <section id="sec-lesson-stage" class="section-block" aria-labelledby="sec2-title">
+        <div class="section-header">
+          <div>
+            <h2 id="sec2-title">二、各課互動工作台：聽一聽（課文情境）＆ 學一學（點讀卡）</h2>
+            <p class="section-desc">
+              點選任意課別即可切換情境插圖、課文句型與核心單字關聯詞點讀卡。點擊「點讀 / 帶唸」會響起柔和木琴提示音並逐音節閃動拍點，方便教師帶領 3–4 人合作小組跟唸。
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-buttons" id="lesson-selector-pills" role="group" aria-label="選擇互動工作台課別">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Live Syllable & Beat Feedback Bar -->
+        <div class="pronounce-bar" role="status" aria-live="polite" id="pronounce-status-bar">
+          <div>
+            <strong id="pronounce-phrase">請點擊下方任一句型或單字卡片開始帶唸</strong>
+            <div id="pronounce-meaning" style="font-size: 0.9375rem;">支援音節節奏拆解與重音提示</div>
+          </div>
+          <div class="syllable-chips" id="syllable-chips-box" aria-label="音節節奏拍點"></div>
+        </div>
+
+        <div class="lesson-stage">
+          <!-- Left: 聽一聽 & 句型補充 -->
+          <div class="stage-panel" id="stage-listen-panel">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Right: 學一學 點讀卡 & 文化語法摘要 -->
+          <div class="stage-panel" id="stage-vocab-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SIGNATURE CLASSROOM ACTIVITIES & FINAL CHALLENGE -->
+      <section id="sec-activities" class="section-block" aria-labelledby="sec3-title">
+        <div class="section-header">
+          <div>
+            <h2 id="sec3-title">三、教案特色活動互動體驗區（3–4 人合作小組實作）</h2>
+            <p class="section-desc">
+              收錄教案中最具特色的課堂遊戲與第 20 節「期末素養闖關大挑戰」，無須登入即可直接於教室大螢幕或小組平板操作。
+            </p>
+          </div>
+        </div>
+
+        <div class="activity-tabs" role="tablist" aria-label="選擇教案特色活動">
+          <button type="button" class="btn btn-secondary" role="tab" aria-selected="true" aria-pressed="true" data-act-tab="tpr" onclick="switchActivityTab('tpr')">
+            第 3 課｜老師說（TPR）
+          </button>
+          <button type="button" class="btn btn-secondary" role="tab" aria-selected="false" aria-pressed="false" data-act-tab="bag" onclick="switchActivityTab('bag')">
+            第 8 課｜神祕袋摸摸看
+          </button>
+          <button type="button" class="btn btn-secondary" role="tab" aria-selected="false" aria-pressed="false" data-act-tab="charades" onclick="switchActivityTab('charades')">
+            第 9 課｜職業比手畫腳
+          </button>
+          <button type="button" class="btn btn-secondary" role="tab" aria-selected="false" aria-pressed="false" data-act-tab="colors" onclick="switchActivityTab('colors')">
+            第 10 課｜教室顏色快找
+          </button>
+          <button type="button" class="btn btn-secondary" role="tab" aria-selected="false" aria-pressed="false" data-act-tab="challenge" onclick="switchActivityTab('challenge')">
+            第 20 節｜期末素養闖關大挑戰
+          </button>
+        </div>
+
+        <div class="activity-stage" id="activity-stage-content" role="tabpanel">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: CULTURE & GRAMMAR REMINDERS -->
+      <section id="sec-culture" class="section-block" aria-labelledby="sec4-title">
+        <div class="section-header">
+          <div>
+            <h2 id="sec4-title">四、文化與語法提醒專區（教師手冊語文知識精華）</h2>
+            <p class="section-desc">
+              彙整都達賽德克語（東部）第一階核心語法辨析、傳統問候禮儀、親子連名制度、獵犬文化與借詞語源，避免課堂教學常見誤區。
+            </p>
+          </div>
+        </div>
+
+        <div class="culture-grid">
+          <!-- 1. kuxul vs umalu -->
+          <article class="culture-card">
+            <span class="kicker">第 6 課情感倫理辨析</span>
+            <h3>kuxul（喜愛物／動物）vs. umalu（愛父母長輩）</h3>
+            <p style="margin: 0;">
+              表達「喜歡／愛」時須嚴格區分對象：<strong>kuxul</strong> 僅用於動物、植物、物品或男女愛情，<strong>絕對不可用於父母、長輩與晚輩</strong>；對長輩必改用 <strong>umalu</strong>。此外，課文「狗也喜歡我」則用 <strong>smkila</strong>（不可用 kuxul 或 umalu）。
+            </p>
+            <div class="compare-pair">
+              <div class="compare-box">
+                <strong>對寵物與物品：kuxul</strong><br>
+                <span>Kuxul mu balay ka hawling mu.</span><br>
+                <span style="color: var(--on-surface-variant);">我很喜歡我的狗。</span>
+              </div>
+              <div class="compare-box">
+                <strong>對父母長輩：umalu</strong><br>
+                <span>Umalu ku tama bubu mu.</span><br>
+                <span style="color: var(--on-surface-variant);">我愛我的父母。</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. manu vs ima -->
+          <article class="culture-card">
+            <span class="kicker">第 2・4・8 課疑問詞精準區分</span>
+            <h3>manu（問物品・事情）vs. ima（問人・姓名）</h3>
+            <p style="margin: 0;">
+              初學者常誤以「什麼」問姓名。在都達語中，詢問物品名稱或說話內容用 <strong>manu</strong>；若要問「是誰」或「叫什麼名字」，<strong>絕不可用 manu</strong>，必須使用 <strong>ima</strong>。
+            </p>
+            <div class="compare-pair">
+              <div class="compare-box">
+                <strong>問東西：manu</strong><br>
+                <span>Manu ka nii?</span><br>
+                <span style="color: var(--on-surface-variant);">這是什麼？（Ckuwi ka nii.）</span>
+              </div>
+              <div class="compare-box">
+                <strong>問人物／名字：ima</strong><br>
+                <span>Ima ka hangan su?</span><br>
+                <span style="color: var(--on-surface-variant);">你叫什麼名字？（不可用 manu）</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. yami vs ita -->
+          <article class="culture-card">
+            <span class="kicker">第 5 課代名詞排除式與包含式</span>
+            <h3>yami（排除聽者）vs. ita（包含所有人）</h3>
+            <p style="margin: 0;">
+              都達語第一人稱複數「我們」分為排除式與包含式。當女生對男生說「我們女生」時，因不包含聽話的男生，須用 <strong>yami</strong>；全班含男女一起說「我們大家」時，則用 <strong>ita</strong>。
+            </p>
+            <div class="compare-pair">
+              <div class="compare-box">
+                <strong>排除式：yami（屬格 nami）</strong><br>
+                <span>Qrijil ka yami.</span><br>
+                <span style="color: var(--on-surface-variant);">我們是女生（不含聽者）。</span>
+              </div>
+              <div class="compare-box">
+                <strong>包含式：ita</strong><br>
+                <span>Kana ita seejiq babaw dxral.</span><br>
+                <span style="color: var(--on-surface-variant);">我們所有世界的人（含聽者）。</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. 親子連名制 -->
+          <article class="culture-card">
+            <span class="kicker">第 4 課族群命名文化</span>
+            <h3>親子連名制與傳統男女名字（hangan Seejiq）</h3>
+            <p style="margin: 0;">
+              嬰兒出生約 3 個月或見人笑時命名。賽德克社會不用姓氏而採「親子連名法」，在子女名後連父親或祖父名（如 <strong>Matay Takis</strong>、<strong>Walis Pawan</strong>、<strong>Uing Tanah</strong>），從父居處。男子名喻壯大驍勇，女子名喻美麗靈巧。
+            </p>
+            <div>
+              <strong>傳統男子名範例（hangan snaw）：</strong>
+              <div class="name-chips" style="margin-top: 6px;">
+                <span class="name-chip">Matay</span><span class="name-chip">Walis</span><span class="name-chip">Pawan</span><span class="name-chip">Siyac</span><span class="name-chip">Umin</span><span class="name-chip">Teymu</span><span class="name-chip">Mawna</span>
+              </div>
+            </div>
+            <div>
+              <strong>傳統女子名範例（hangan qrijil）：</strong>
+              <div class="name-chips" style="margin-top: 6px;">
+                <span class="name-chip">Iwal</span><span class="name-chip">Ruc</span><span class="name-chip">Ciwas</span><span class="name-chip">Haru</span><span class="name-chip">Yabung</span><span class="name-chip">Bakan</span><span class="name-chip">Lubi</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. seejiq 多重意涵 & 獵犬 & 問候 -->
+          <article class="culture-card">
+            <span class="kicker">第 1・6・9 課文化底蘊</span>
+            <h3>seejiq 多重意涵・獵犬夥伴・傳統問候禮儀</h3>
+            <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">
+              <li><strong>seejiq 的三層意涵（L9）：</strong>作名詞指「人／人類」與「賽德克族（Seejiq Tuda）」；作形容詞指「漂亮美麗的（Mseejiq balay）」與遵守祖訓規範的「真正的人（Seejiq balay）」。</li>
+              <li><strong>部落獵犬文化（L6）：</strong>早期獵人飼養土狗隨行至山林獵場（bbuyu）追逐山豬、山羊與羌，與獵團埋伏配合，自古為族人最忠實的朋友。</li>
+              <li><strong>熟人 vs. 陌生人問候（L1）：</strong>遇熟人說 <em>Lmnglung balay!</em>（很想念）、對獵人祝 <em>Mapa namu wah!</em>（滿載而歸）；遇陌生人先關心 <em>Mawsa su inu?</em>（上哪裡）與問名，防止山林迷途並善待外客。</li>
+            </ul>
+          </article>
+
+          <!-- 6. 日語借詞與發音提醒 -->
+          <article class="culture-card">
+            <span class="kicker">第 7・8・10 課語源與發音備忘</span>
+            <h3>日語借詞・學校本義・前後方位防誤讀</h3>
+            <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">
+              <li><strong>常見日語借詞：</strong>第 7 課 <strong>ingpic</strong>（鉛筆，借自 えんぴつ）；第 8 課 <strong>ckuwi</strong> 與關聯詞 <strong>handay</strong>（桌子，借自 机 つくえ），另有族語構詞 <em>sdharan matas</em>（靠著書寫之物）。</li>
+              <li><strong>易混淆發音提醒（L7）：</strong>方位詞 <strong>brah</strong>（前面）極易誤讀為 <strong>brax</strong>（力量），帶唸時請教師特別示範喉音區別；對應詞為 <strong>bukuy</strong>（後面）。</li>
+              <li><strong>附詞主格與學校詞源：</strong>第 1 課 <strong>su</strong>（你）須附於動詞後不可單獨使用；第 10 課 <strong>sapah ptasan</strong>（學校）即「學習書寫之地」；所有格前綴 <strong>n-</strong> 如 <em>nima</em>（誰的）、<em>nemptusa</em>（老師的）。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FULL SEARCHABLE VOCABULARY INDEX -->
+      <section id="sec-vocab-index" class="section-block" aria-labelledby="sec5-title">
+        <div class="section-header">
+          <div>
+            <h2 id="sec5-title">五、第 1–10 課全冊核心生詞與關聯詞檢索總表</h2>
+            <p class="section-desc">
+              完整收錄教師手冊附錄 44 個課文核心詞彙與關聯詞，全部文字皆可直接選取與搜尋，點擊「點讀」即可練習音節拍點。
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="curriculum-table">
+            <thead>
+              <tr>
+                <th scope="col">課別</th>
+                <th scope="col">都達賽德克語生詞</th>
+                <th scope="col">中文釋義</th>
+                <th scope="col">關聯詞 / 補充說明</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-index-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="workshop-footer">
+      <strong>教材來源與編修依據（純文字引用）</strong>
+      <div>
+        1. 教育部、原住民族委員會發行，國立政治大學原住民族研究中心編輯：《都達賽德克語（東部）學習手冊第 1 階》（Kari Seejiq Tuda）及《教師手冊第 1 階》（政大原民中心電子書城：ebook.alcd.center）。
+      </div>
+      <div>
+        2. 十二年國教素養導向教學方案（第 1–5 課與第 6–10 課規劃，合計 20 節、800 分鐘）：賽德克族都達語專職教師 謝秋生（Buru.Yuki）編製。
+      </div>
+      <div>
+        3. 書寫系統依據：原住民族委員會 113 年 10 月 21 日公告修正「原住民族語言書寫系統」（原民教字第 11300502531 號）。
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA: Complete Grounded Curriculum (Lessons 1-10, 20 Sessions)
+       All strings use backtick template literals to prevent escaping issues.
+       ===================================================================== */
+    const LESSONS = [
+      {
+        id: 1,
+        unit: 1,
+        unitName: `單元一：上學去`,
+        sessions: `第 1–2 節`,
+        sessionIds: [1, 2],
+        titleSeediq: `Malu su haw?`,
+        titleZh: `你好嗎？`,
+        sceneAlt: `兩位都達賽德克族一年級同學在校門口微笑揮手，彼此問候你好嗎與我很好的課堂情境插圖`,
+        s1Flow: `動機(8m)：微笑揮手大聲問候 Malu su haw?｜聽一聽(15m)：逐句帶唸並角色對調｜學一學(12m)：5 核心詞＋4 關聯詞閃示卡｜綜合(5m)：生字描寫`,
+        s2Flow: `動機(6m)：起立互道問候｜句型(15m)：Isu wa? 與 Lmnglung ku balay sunan!｜遊戲(12m)：圍圈傳道具「問候接龍」｜文化(7m)：熟人、獵人與陌生人問候禮儀`,
+        featuredGame: `問候接龍遊戲（圍圈傳遞道具說出完整問候與回應）`,
+        dialogues: [
+          { speaker: `A`, seediq: `Malu su haw?`, zh: `你好嗎？`, syllables: [`Ma`, `LU`, `su`, `haw`] },
+          { speaker: `B`, seediq: `Malu ku balay, isu wa?`, zh: `我很好，你呢？`, syllables: [`Ma`, `LU`, `ku`, `ba`, `LAY`, `i`, `SU`, `wa`] },
+          { speaker: `A`, seediq: `Malu ku balay uri.`, zh: `我也很好。`, syllables: [`Ma`, `LU`, `ku`, `ba`, `LAY`, `u`, `RI`] }
+        ],
+        patterns: [
+          { seediq: `Lmnglung ku balay sunan! — Lmnglung balay sunan uri!`, zh: `我很想念你！— 我也很想念你！` },
+          { seediq: `Malu su haw? emptusa. — Malu ku balay!`, zh: `老師，你好嗎？— 我很好！` },
+          { seediq: `Malu su? / Isu wa?`, zh: `補充會話：你好？／你呢？` }
+        ],
+        vocab: [
+          { word: `malu`, zh: `好`, related: `embiyax（健康）`, note: `形容詞；例：Malu qqtaan.（漂亮。）`, syllables: [`ma`, `LU`] },
+          { word: `su`, zh: `你（附詞主格／你的）`, related: `ku（我）、isu（你，可獨立）`, note: `附詞主格須附於動詞後，不能單獨使用。`, syllables: [`su`] },
+          { word: `haw`, zh: `嗎（疑問詞）`, related: `—`, note: `都達語用「haw」，幾乎不用「hug」。`, syllables: [`haw`] },
+          { word: `balay`, zh: `很；非常；真正的`, related: `ba（很；非常；真正的）`, note: `副詞作「很」，名詞作「真實／真理」。`, syllables: [`ba`, `LAY`] },
+          { word: `uri`, zh: `也`, related: `—`, note: `置於句尾表「也一樣」。`, syllables: [`u`, `RI`] }
+        ],
+        cultureTip: `熟人相見常說 Lmnglung balay!（很想念）並擁抱握手；對獵人祝福 Mapa namu wah!（滿載而歸）；遇陌生人則先問 Mawsa su inu?（去哪裡）以免在山林迷路。`
+      },
+      {
+        id: 2,
+        unit: 1,
+        unitName: `單元一：上學去`,
+        sessions: `第 3–4 節`,
+        sessionIds: [3, 4],
+        titleSeediq: `Laqey matas ka yaku`,
+        titleZh: `我是學生`,
+        sceneAlt: `一位佩戴賽德克織紋書包的學生指向自己介紹我是學生，並望向講台旁拿書本的老師的校園插圖`,
+        s1Flow: `動機(7m)：複習 L1 後提問 Ima ka isu haw?｜聽一聽(15m)：句型板逐句口說與 CD 跟唸｜學一學(13m)：ima、laqey matas、emptusa、heyya｜綜合(5m)：圖卡快指`,
+        s2Flow: `動機(6m)：遮圖猜猜看「老師或學生」｜句型(15m)：Laqey Tuda ka yaku 與同學/工友補充｜遊戲(14m)：看圖對話與「身分接龍」｜綜合(5m)：回家介紹自己`,
+        featuredGame: `角色猜猜看（遮住圖卡一角辨識身分）＆ 身分接龍`,
+        dialogues: [
+          { speaker: `問`, seediq: `Ima ka isu haw?`, zh: `你是誰？`, syllables: [`I`, `MA`, `ka`, `i`, `SU`, `haw`] },
+          { speaker: `答`, seediq: `Laqey matas ka yaku.`, zh: `我是學生。`, syllables: [`La`, `QEY`, `ma`, `TAS`, `ka`, `ya`, `KU`] },
+          { speaker: `問`, seediq: `Ima ka heyya?`, zh: `他是誰？`, syllables: [`I`, `MA`, `ka`, `hey`, `YA`] },
+          { speaker: `答`, seediq: `Emptusa ka heyya.`, zh: `他是老師。`, syllables: [`Emp`, `tu`, `SA`, `ka`, `hey`, `YA`] }
+        ],
+        patterns: [
+          { seediq: `Laqey Tuda ka yaku.`, zh: `我是都達的小孩。` },
+          { seediq: `Wawa sapah ptasan ka heyya.`, zh: `我的老師在學校。` },
+          { seediq: `Haray, empqpah ptasan ka yaku. / Pnspuwan mu matas ptasan heyya.`, zh: `補充：不是，我是學校工友。／他是我的同學。` }
+        ],
+        vocab: [
+          { word: `ima`, zh: `誰`, related: `—`, note: `疑問詞，問人專用（例：Ima su?）。`, syllables: [`i`, `MA`] },
+          { word: `laqey matas`, zh: `學生`, related: `laqey（小孩；孩子）`, note: `亦可說 laqey empatas；laqey snaw 為男孩。`, syllables: [`la`, `QEY`, `ma`, `TAS`] },
+          { word: `emptusa`, zh: `老師`, related: `emptsa、mptsa`, note: `字根 tsa（教人），「老師」有三種常見說法。`, syllables: [`emp`, `tu`, `SA`] },
+          { word: `heyya`, zh: `他／她（亦指那裡）`, related: `—`, note: `名詞作「他/她」，指示代名詞作「那裡」。`, syllables: [`hey`, `YA`] }
+        ],
+        cultureTip: `「ka」是主格標記，引導主詞且在語意上常具「是」的連結功用；「yaku」為可獨立使用的第一人稱主格「我」。`
+      },
+      {
+        id: 3,
+        unit: 1,
+        unitName: `單元一：上學去`,
+        sessions: `第 5–6 節`,
+        sessionIds: [5, 6],
+        titleSeediq: `Heyyu haw!`,
+        titleZh: `請起立！`,
+        sceneAlt: `教室內老師用手勢邀請學生起立、專心聆聽、開口說與坐下的四格課堂常規動作插圖`,
+        s1Flow: `動機(7m)：手勢帶入 Heyyu haw!｜聽一聽(16m)：肢體示範 4 大指令＋CD 貼紙配對｜學一學(12m)：heyyu、qbahang、rngaw、binaw、tluung｜綜合(5m)：老師說 TPR`,
+        s2Flow: `動機(6m)：幽默族語校園小故事｜句型(15m)：禮貌肯定回應 Iyaq, mheyyu ku.｜遊戲(14m)：分組朗讀動作展演＋小老師指令接龍｜綜合(5m)：單元一總結表揚`,
+        featuredGame: `老師說（Emptusa rngaw）快反應遊戲 ＆ 聽力貼紙配對`,
+        dialogues: [
+          { speaker: `師`, seediq: `Heyyu haw!`, zh: `請起立！`, syllables: [`Hey`, `YU`, `haw`] },
+          { speaker: `師`, seediq: `Qbahang binaw!`, zh: `聽聽看！`, syllables: [`Qba`, `HANG`, `bi`, `NAW`] },
+          { speaker: `師`, seediq: `Rngaw binaw!`, zh: `說說看！`, syllables: [`Rng`, `AW`, `bi`, `NAW`] },
+          { speaker: `師`, seediq: `Tluung da!`, zh: `請坐下！`, syllables: [`Tlu`, `UNG`, `da`] }
+        ],
+        patterns: [
+          { seediq: `Heyyu haw! — Iyaq, mheyyu ku.`, zh: `請起立！— 是，我起立。` },
+          { seediq: `Rngawi ku binaw haw? — Iyaq! Rngaw binaw.`, zh: `請告訴我？— 是！說說看。` },
+          { seediq: `Qbahang rngaw mu. — Iyaq, qbahang ku. / Tluung haw! — Iyaq! Tluung ku da.`, zh: `請聽我講／請坐下！` }
+        ],
+        vocab: [
+          { word: `heyyu`, zh: `起立`, related: `tutuy（起來）`, note: `動詞「站立」（例：Heyyu kana! 大家起立）。`, syllables: [`hey`, `YU`] },
+          { word: `qbahang`, zh: `聽`, related: `—`, note: `動詞（例：Qbahang balay. 仔細聽）。`, syllables: [`qba`, `HANG`] },
+          { word: `rngaw`, zh: `說；講`, related: `—`, note: `動詞（例：Rngaw da. 說吧）。`, syllables: [`rng`, `AW`] },
+          { word: `binaw`, zh: `試試看；看看`, related: `—`, note: `副詞（例：Qtai binaw! 看看看）。`, syllables: [`bi`, `NAW`] },
+          { word: `tluung`, zh: `坐下`, related: `ttama（坐著）`, note: `動詞（例：Tluung heyni. 坐這裡）。`, syllables: [`tlu`, `UNG`] }
+        ],
+        cultureTip: `句末加上「haw」代表客氣請求、尊重對方意願；搭配禮貌肯定詞「Iyaq」（是的）回應，能幫助一年級新生迅速建立族語課堂常規。`
+      },
+      {
+        id: 4,
+        unit: 2,
+        unitName: `單元二：我的朋友`,
+        sessions: `第 7–8 節`,
+        sessionIds: [7, 8],
+        titleSeediq: `Ima ka isu haw?`,
+        titleZh: `你是誰？`,
+        sceneAlt: `男女兩位小朋友 Ruc Ucing 與 Matay Takis 彼此點頭自我介紹，背景有傳統織布圖騰裝飾的插圖`,
+        s1Flow: `動機(7m)：銜接 L2 詢問姓名｜聽一聽(15m)：課文逐句帶唸＋學習單貼紙｜學一學(13m)：Matay Takis、laqey empatas、yaku、hangan、mu｜綜合(5m)：套用自己名字造句`,
+        s2Flow: `動機(6m)：名字點點名｜句型(15m)：Sugi Pasang 與家人稱謂（tama、bubu、qbsuran、swayi）｜活動(11m)：雙人新朋友問名對話｜文化(8m)：親子連名制與傳統男女名字字卡`,
+        featuredGame: `名字點點名 ＆ 傳統男女名字（hangan Seejiq）認識`,
+        dialogues: [
+          { speaker: `問`, seediq: `Ima ka isu haw?`, zh: `請問你是誰？`, syllables: [`I`, `MA`, `ka`, `i`, `SU`, `haw`] },
+          { speaker: `答`, seediq: `Laqey empatas ka yaku.`, zh: `我是學生。`, syllables: [`La`, `QEY`, `em`, `pa`, `TAS`, `ka`, `ya`, `KU`] },
+          { speaker: `女`, seediq: `Ruc Ucing ka yaku.`, zh: `我是 Ruc Ucing。`, syllables: [`Ruc`, `U`, `CING`, `ka`, `ya`, `KU`] },
+          { speaker: `男`, seediq: `Matay Takis ka hangan mu.`, zh: `我的名字是 Matay Takis。`, syllables: [`Ma`, `TAY`, `Ta`, `KIS`, `ka`, `ha`, `NGAN`, `mu`] }
+        ],
+        patterns: [
+          { seediq: `Ima ka hangan su? — Sugi Pasang ka hangan mu.`, zh: `你叫什麼名字？— 我的名字是 Sugi Pasang。` },
+          { seediq: `Yaku o Seejiq Tuda. / Heyya o tama mu.`, zh: `我是都達人。／他是我父親。` },
+          { seediq: `Qbsuran mu qrijil ka heyya. / Swayi mu snaw ka heyya.`, zh: `她是我的姊姊。／他是我的弟弟。` }
+        ],
+        vocab: [
+          { word: `Matay Takis`, zh: `（男子名【父子連名】）`, related: `Ruc Ucing（課文人名）`, note: `Matay 為己名，Takis 為父親名字。`, syllables: [`Ma`, `TAY`, `Ta`, `KIS`] },
+          { word: `laqey empatas`, zh: `學生`, related: `laqey matas`, note: `第 2 課為 laqey matas，皆表「學生」。`, syllables: [`la`, `QEY`, `em`, `pa`, `TAS`] },
+          { word: `yaku`, zh: `我`, related: `ku（附詞主格）`, note: `獨立人稱代名詞主格。`, syllables: [`ya`, `KU`] },
+          { word: `hangan`, zh: `名字`, related: `hangan Seejiq`, note: `名詞（例：Ima ka hangan su?）。`, syllables: [`ha`, `NGAN`] },
+          { word: `mu`, zh: `我的`, related: `su（你的）`, note: `所有格，置於名詞後（如 hangan mu）。`, syllables: [`mu`] }
+        ],
+        cultureTip: `賽德克社會無姓氏，出生約 3 個月或見人笑時採「親子連名法」，在自己名字後連上父名或祖父名（如 Walis Pawan、Uing Tanah），屬從父居處社會。`
+      },
+      {
+        id: 5,
+        unit: 2,
+        unitName: `單元二：我的朋友`,
+        sessions: `第 9–10 節`,
+        sessionIds: [9, 10],
+        titleSeediq: `Qrijil ka yami`,
+        titleZh: `我們是女生`,
+        sceneAlt: `男生隊 Siyac 一邊與女生隊 Iwal 一邊分組相對，各自手勢比向自己群體 yami 與對方群體 yamu 的插圖`,
+        s1Flow: `動機(7m)：男生女生站兩側示範 snaw / qrijil｜聽一聽(16m)：Siyac 與 Iwal 男女對讀｜學一學(12m)：單複數 ssnaw/dsnaw、qqrijil/dqrijil 與排除式 yami｜綜合(5m)：男女大聲公快問快答`,
+        s2Flow: `動機(6m)：手勢比向 yami 與 yamu｜句型(15m)：否定 haray 與「yami vs. ita」辨析｜遊戲(14m)：看圖描述＋男生隊 vs. 女生隊接龍比賽｜綜合(5m)：團隊合作肯定`,
+        featuredGame: `男女大聲公快問快答 ＆ 男生隊 vs. 女生隊句型接龍`,
+        dialogues: [
+          { speaker: `Siyac`, seediq: `Snaw ka isu haw?`, zh: `Siyac：你是男生嗎？（課文譯：你是男生。）`, syllables: [`Snaw`, `ka`, `i`, `SU`, `haw`] },
+          { speaker: `Iwal`, seediq: `Qrijil ka yami.`, zh: `Iwal：我們是女生。`, syllables: [`Qri`, `JIL`, `ka`, `ya`, `MI`] },
+          { speaker: `Siyac`, seediq: `Snaw ka yami, qrijil ka yamu.`, zh: `Siyac：我們是男生，你們是女生。`, syllables: [`Snaw`, `ka`, `ya`, `MI`, `qri`, `JIL`, `ka`, `ya`, `MU`] },
+          { speaker: `Iwal`, seediq: `Siyac, dsnaw namu kana ka yamu, dqrijil nami kana ka yami.`, zh: `Iwal：Siyac，你們都是男生，我們都是女生。`, syllables: [`ds`, `NAW`, `na`, `MU`, `ka`, `NA`, `dqri`, `JIL`, `na`, `MI`] }
+        ],
+        patterns: [
+          { seediq: `Snaw ka heyya haw? — Qrijil ka heyya.`, zh: `他是男生嗎？— 她是女生。` },
+          { seediq: `Haray qrijil ka dheyya. — Snaw ka dheyya.`, zh: `他們不是女生。— 他們是男生。` },
+          { seediq: `Piya ka laqey namu qrijil? — Dha ka laqey nami qrijil.`, zh: `你們有幾個女兒？— 我們有二個女兒。` }
+        ],
+        vocab: [
+          { word: `Siyac`, zh: `（男子名）`, related: `Iwal（女子名）`, note: `課文男女主角對話名稱。`, syllables: [`Si`, `YAC`] },
+          { word: `snaw`, zh: `男生；丈夫`, related: `ssnaw、dsnaw（多數）`, note: `複詞 Laqey snaw 指小男孩。`, syllables: [`snaw`] },
+          { word: `qrijil`, zh: `女生；妻子`, related: `qqrijil、dqrijil（多數）`, note: `可指女性或妻子（Qrijil na 他的妻子）。`, syllables: [`qri`, `JIL`] },
+          { word: `yami`, zh: `我們（排除式）`, related: `nami（我們的）、yamu（你們）、namu（你們的）、kana（都是）`, note: `排除聽者的「我們」；包含全員則用 ita。`, syllables: [`ya`, `MI`] }
+        ],
+        cultureTip: `務必區分排除式「yami」（不含聽者，如女生對男生說我們）與包含式「ita」（含聽者與大家，如 Kana ita seejiq babaw dxral）。`
+      },
+      {
+        id: 6,
+        unit: 2,
+        unitName: `單元二：我的朋友`,
+        sessions: `第 11–12 節`,
+        sessionIds: [11, 12],
+        titleSeediq: `Hawling mu`,
+        titleZh: `我的狗`,
+        sceneAlt: `小朋友身邊蹲著一隻精神抖擻的黑色台灣土狗（獵犬），彼此開心地望著對方的溫馨插圖`,
+        s1Flow: `動機(7m)：展示動物與黑狗圖卡聊寵物｜聽一聽(15m)：口述課文與男女對句練習｜學一學(13m)：niqan、kingal、hawling、mqalux、rakaw、smkila＋辨析 kuxul/umalu｜綜合(5m)：找教室黑色物品`,
+        s2Flow: `動機(6m)：複習數量 kingal 與黑色 mqalux｜句型(15m)：問家中狗數、體型 bilaq、跑得快與顧家｜遊戲(11m)：替換數量與顏色創意造句接龍｜文化(8m)：部落獵犬狩獵故事`,
+        featuredGame: `寵物數量與顏色創意替換接龍`,
+        dialogues: [
+          { speaker: `1`, seediq: `Niqan kingal ka hawling mu.`, zh: `我有一隻狗。`, syllables: [`Ni`, `QAN`, `ki`, `NGAL`, `ka`, `haw`, `LING`, `mu`] },
+          { speaker: `2`, seediq: `Mqalux rakaw na ka hawling mu.`, zh: `我的狗是黑色的。`, syllables: [`Mqa`, `LUX`, `ra`, `KAW`, `na`, `ka`, `haw`, `LING`, `mu`] },
+          { speaker: `3`, seediq: `Kuxul mu balay ka hawling mu.`, zh: `我很喜歡我的狗。`, syllables: [`Ku`, `XUL`, `mu`, `ba`, `LAY`, `ka`, `haw`, `LING`, `mu`] },
+          { speaker: `4`, seediq: `Smkila yaku ka hawling uri.`, zh: `我的狗也喜歡我。`, syllables: [`Smki`, `LA`, `ya`, `KU`, `ka`, `haw`, `LING`, `u`, `RI`] }
+        ],
+        patterns: [
+          { seediq: `Niqan hawling ka sapah namu haw? — Niqan tru hawling ka sapah mami.`, zh: `你們家有狗嗎？— 我們家有三隻狗。` },
+          { seediq: `Bilaq ka hawling sapah mu. / Ini qeyyuc, smkila balay seejiq.`, zh: `我家的狗是小隻的。／不會咬，牠很喜歡人。` },
+          { seediq: `Mslikaw balay tmalang ka mqalux hawling nii.`, zh: `這隻黑狗跑得很快。` }
+        ],
+        vocab: [
+          { word: `niqan`, zh: `有`, related: `—`, note: `字根 eniq；作名詞時表「場所、所在」。`, syllables: [`ni`, `QAN`] },
+          { word: `kingal`, zh: `一（隻／個）`, related: `dha（二）、tru（三）`, note: `基礎數詞「一」。`, syllables: [`ki`, `NGAL`] },
+          { word: `hawling`, zh: `狗`, related: `—`, note: `部落獵犬亦為重要狩獵夥伴。`, syllables: [`haw`, `LING`] },
+          { word: `mqalux`, zh: `黑色`, related: `rakaw（顏色）`, note: `例：Hawling mqalux.（黑狗）。`, syllables: [`mqa`, `LUX`] },
+          { word: `rakaw`, zh: `顏色`, related: `kluwan rakaw`, note: `名詞「顏色」。`, syllables: [`ra`, `KAW`] },
+          { word: `na`, zh: `牠的／他的`, related: `mu（我的）`, note: `第三人稱單數所有格。`, syllables: [`na`] },
+          { word: `smkila`, zh: `喜歡`, related: `smkuxul（喜歡）`, note: `動物對人的喜歡用 smkila；人對父母須用 umalu。`, syllables: [`smki`, `LA`] }
+        ],
+        cultureTip: `早期都達長輩獵人飼養獵犬隨行至 bbuyu（山林獵場）追逐山豬、山羊與羌；同時留意情感用語：對寵物用 kuxul，對父母長輩必用 umalu。`
+      },
+      {
+        id: 7,
+        unit: 3,
+        unitName: `單元三：在教室裡`,
+        sessions: `第 13–14 節`,
+        sessionIds: [13, 14],
+        titleSeediq: `Wawa inu ka emptusa?`,
+        titleZh: `老師在哪裡？`,
+        sceneAlt: `教室內學生在找老師，桌上近處放著鉛筆 ingpic，遠處角落放著橡皮擦 ssrus 的空間方位插圖`,
+        s1Flow: `動機(7m)：老師躲講台旁問 Wawa inu ka emptusa haw?｜聽一聽(15m)：拿實物鉛筆/擦子跟讀｜學一學(13m)：inu、nii、ingpic、ssrus＋提醒 brah 勿讀成 brax｜綜合(5m)：文具快答`,
+        s2Flow: `動機(6m)：文具猜猜在哪裡｜句型(15m)：否定 Ungac heyni、所有格 nnaku 與前後方位 brah/bukuy｜遊戲(14m)：「誰的文具在哪裡」教室尋物接龍｜綜合(5m)：高頻詞複習`,
+        featuredGame: `誰的文具在哪裡（教室實物空間尋寶接龍）`,
+        dialogues: [
+          { speaker: `問`, seediq: `Wawa inu ka emptusa haw?`, zh: `請問老師在哪裡？`, syllables: [`Wa`, `WA`, `i`, `NU`, `ka`, `emp`, `tu`, `SA`, `haw`] },
+          { speaker: `答`, seediq: `Nii heyni.`, zh: `在這裡。`, syllables: [`Nii`, `hey`, `NI`] },
+          { speaker: `問`, seediq: `Wawa inu ka ingpic su haw?`, zh: `你的鉛筆在哪裡？`, syllables: [`Wa`, `WA`, `i`, `NU`, `ka`, `ing`, `PIC`, `su`, `haw`] },
+          { speaker: `答`, seediq: `Wawa ka ssrus mu.`, zh: `我的橡皮擦在那裡。`, syllables: [`Wa`, `WA`, `ka`, `ss`, `RUS`, `mu`] }
+        ],
+        patterns: [
+          { seediq: `Wawa heyya ka emptusa haw? — Ungac heyni.`, zh: `請問老師在那裡嗎？— 不在這裡。` },
+          { seediq: `Nnisu ka ingpic nii haw? — Nnaku ka ingpic nii.`, zh: `這是你的筆嗎？— 是的，這是我的筆。` },
+          { seediq: `Ni pklu tmwsa ka emptusa. / Wawa brah mu heyya.`, zh: `老師正在教學。／他在我前面（brah 勿讀成 brax）。` }
+        ],
+        vocab: [
+          { word: `inu`, zh: `哪裡`, related: `weynu（哪裡）`, note: `疑問詞，確認人或物的位置方向。`, syllables: [`i`, `NU`] },
+          { word: `nii`, zh: `在這裡；正在；這`, related: `heyni（這裡）`, note: `表示人或物在自己身邊近處；與 wawa（遠處）對比。`, syllables: [`nii`] },
+          { word: `ingpic`, zh: `筆／鉛筆（日語借詞）`, related: `ppatas（書寫工具）`, note: `借自日語「鉛筆 えんぴつ」。`, syllables: [`ing`, `PIC`] },
+          { word: `ssrus`, zh: `擦子／橡皮擦`, related: `patas（書）`, note: `教室常用文具名詞。`, syllables: [`ss`, `RUS`] }
+        ],
+        cultureTip: `「brah」（前面）常被誤讀為「brax」（力量），教師示範時須強調喉擦音差別；對應詞為「bukuy」（後面）。「ungac」表沒有或不在。`
+      },
+      {
+        id: 8,
+        unit: 3,
+        unitName: `單元三：在教室裡`,
+        sessions: `第 15–16 節`,
+        sessionIds: [15, 16],
+        titleSeediq: `Manu ka nii?`,
+        titleZh: `這是什麼？`,
+        sceneAlt: `兩位一年級小朋友試著一起抬起教室木頭書桌 ckuwi 感受重量，旁邊還有神祕袋與生活物品的插圖`,
+        s1Flow: `動機(7m)：拍桌子與試抬感受重量｜聽一聽(15m)：男女對讀課文並說明日語借詞 ckuwi/handay｜學一學(13m)：manu、ckuwi、shjil、kiya＋反義 slawkah｜綜合(5m)：區分 manu 與 ima`,
+        s2Flow: `動機(6m)：「神祕袋摸摸看」｜句型(15m)：生活用品替換（lukus 衣服、kucu 鞋子、qsiya 水、utubay 機車）｜遊戲(14m)：「這是什麼？重不重？」接龍｜綜合(5m)：統整肯定詞`,
+        featuredGame: `神祕袋摸摸看 ＆ 這是什麼・重不重接龍`,
+        dialogues: [
+          { speaker: `問`, seediq: `Manu ka nii?`, zh: `這是什麼？`, syllables: [`Ma`, `NU`, `ka`, `nii`] },
+          { speaker: `答`, seediq: `Ckuwi ka nii.`, zh: `這是桌子。`, syllables: [`Cku`, `WI`, `ka`, `nii`] },
+          { speaker: `問`, seediq: `Shjil balay ka ckuwi wawa haw?`, zh: `那張桌子很重嗎？`, syllables: [`Sh`, `JIL`, `ba`, `LAY`, `ka`, `cku`, `WI`] },
+          { speaker: `答`, seediq: `Kiya yu! Shjil balay.`, zh: `是啊！很重。`, syllables: [`Ki`, `YA`, `yu`, `Sh`, `JIL`, `ba`, `LAY`] }
+        ],
+        patterns: [
+          { seediq: `Lukus ka nii. — Mawxul balay plkusan.`, zh: `這是衣服。— 穿起來很暖和。` },
+          { seediq: `Mklai briwun ka kucu nii haw? — Mhnu balay briwun.`, zh: `這鞋子買起來很貴嗎？— 買起來很便宜。` },
+          { seediq: `Mcilux mahan ka qsiya nii haw? — Mcilux balay, thawway mimah.`, zh: `這水喝起來會燙嗎？— 很燙，慢慢喝。` }
+        ],
+        vocab: [
+          { word: `manu`, zh: `什麼`, related: `—`, note: `問物品名稱或事情；問人名須改用 ima。`, syllables: [`ma`, `NU`] },
+          { word: `ckuwi`, zh: `桌子（日語借詞）`, related: `handay（桌子）、tlngan（椅子）`, note: `借自日語「机 つくえ」；固有說法為 sdharan matas。`, syllables: [`cku`, `WI`] },
+          { word: `shjil`, zh: `重`, related: `slawkah（輕）`, note: `形容詞，與 slawkah（輕）相反。`, syllables: [`sh`, `JIL`] },
+          { word: `kiya`, zh: `是的`, related: `iyaq（是的）`, note: `通用肯定詞，亦可說 Kiya yu! / Iyaq wa!`, syllables: [`ki`, `YA`] }
+        ],
+        cultureTip: `「manu」用於問物品或問話語意涵；「ima」專用於問人或姓名。「ckuwi / handay」見證了都達語吸收日語「机」的語言演變現象。`
+      },
+      {
+        id: 9,
+        unit: 3,
+        unitName: `單元三：在教室裡`,
+        sessions: `第 17–18 節`,
+        sessionIds: [17, 18],
+        titleSeediq: `Bubu mu`,
+        titleZh: `我的媽媽`,
+        sceneAlt: `小朋友拿著媽媽在廚房烹飪美味料理的相片，向同學介紹媽媽是廚師 emphahpuy 的溫暖插圖`,
+        s1Flow: `動機(7m)：出示媽媽照片提問 Ima ka seejiq wa haw?｜聽一聽(15m)：語調跟唸與練習｜學一學(13m)：seejiq、wa、bubu、qpahun、emphahpuy＋講解 seejiq 多義｜綜合(5m)：圖卡指認`,
+        s2Flow: `動機(6m)：職業動作猜謎｜句型(15m)：kanggoho（護士）、ising（醫生）、tmqsurux（漁夫）｜遊戲(14m)：分組抽卡「職業比手畫腳與對話接龍」｜綜合(5m)：感恩家人辛勞`,
+        featuredGame: `職業動作猜謎 ＆ 分組「職業比手畫腳與對話接龍」`,
+        dialogues: [
+          { speaker: `問`, seediq: `Ima ka seejiq wa haw?`, zh: `那個人是誰？`, syllables: [`I`, `MA`, `ka`, `see`, `JIQ`, `wa`, `haw`] },
+          { speaker: `答`, seediq: `Bubu mu ka wa.`, zh: `那是我媽媽。`, syllables: [`Bu`, `BU`, `mu`, `ka`, `wa`] },
+          { speaker: `問`, seediq: `Manu qpahun na ka heyya?`, zh: `她是做什麼工作？`, syllables: [`Ma`, `NU`, `qpa`, `HUN`, `na`, `ka`, `hey`, `YA`] },
+          { speaker: `答`, seediq: `Emphahpuy ka heyya.`, zh: `她是廚師。`, syllables: [`Em`, `phah`, `PUY`, `ka`, `hey`, `YA`] }
+        ],
+        patterns: [
+          { seediq: `Ima ka seejiq nii? — Heyya o bubu mu.`, zh: `這個人是誰？— 她是我的母親。` },
+          { seediq: `Kanggoho ka heyya. / Ising ka heyya. / Tmqsurux ka heyya.`, zh: `她是護士。／他是醫生。／他是漁夫。` },
+          { seediq: `Wa su qmeepah inu haw? — Wa ku qmeepah sapah spuhan.`, zh: `你在哪裡工作？— 我在醫院工作。` }
+        ],
+        vocab: [
+          { word: `seejiq`, zh: `人；賽德克族；美麗的`, related: `Seejiq Tuda`, note: `作形容詞表「漂亮的」或「真正的人」。`, syllables: [`see`, `JIQ`] },
+          { word: `wa`, zh: `那個；正在；哪裡`, related: `wawa`, note: `遠處指示詞或進行副詞。`, syllables: [`wa`] },
+          { word: `bubu`, zh: `媽媽；母親`, related: `tama（爸爸）`, note: `例：Bubu ima ka wa? Bubu mu.`, syllables: [`bu`, `BU`] },
+          { word: `qpahun`, zh: `工作`, related: `emphahpuy（廚師）`, note: `動詞 qmpah 之後綴詞；廚師亦作 emphapuy。`, syllables: [`qpa`, `HUN`] }
+        ],
+        cultureTip: `「seejiq」不僅是「人」與「賽德克族」，也是讚美女子美麗（Mseejiq balay）以及恪守祖訓成為「真正的人（Seejiq balay）」的最高文化價值詞。`
+      },
+      {
+        id: 10,
+        unit: 3,
+        unitName: `單元三：在教室裡`,
+        sessions: `第 19–20 節`,
+        sessionIds: [19, 20],
+        titleSeediq: `Patas embanah`,
+        titleZh: `紅色的書`,
+        sceneAlt: `木頭課桌 babaw ckuwi 上方整齊放著一本紅色的書 embanah 與兩本黑色的書 mqalux 的教室期末總結插圖`,
+        s1Flow: `動機(7m)：桌面擺 1 紅書＋2 黑書｜聽一聽(15m)：實物演示 5 句課文與角色對調｜學一學(13m)：patas、babaw、embanah、dha/tru、nima/nemptusa＋九種顏色｜綜合(5m)：教室顏色快找遊戲`,
+        s2Flow: `動機(5m)：桌面尋寶複習所有格｜句型(13m)：否定 ungac ana manu 與跨課所有格（naku/nbubu）｜評量(17m)：三關「期末素養闖關大挑戰」｜綜合(5m)：頒獎並鼓勵政大電子書城複習`,
+        featuredGame: `教室顏色快找（九色卡）＆ 三關「期末素養闖關大挑戰」`,
+        dialogues: [
+          { speaker: `問`, seediq: `Niqan patas ka babaw ckuwi haw?`, zh: `桌子的上面有書嗎？`, syllables: [`Ni`, `QAN`, `pa`, `TAS`, `ka`, `ba`, `BAW`, `cku`, `WI`] },
+          { speaker: `答`, seediq: `Niqan tru patas ka wawa babaw ckuwi.`, zh: `桌子的上面有三本書。`, syllables: [`Ni`, `QAN`, `tru`, `pa`, `TAS`, `ba`, `BAW`, `cku`, `WI`] },
+          { speaker: `補`, seediq: `Embanah ka kingal, mqalux ka dha.`, zh: `一本是紅色的，兩本是黑色的。`, syllables: [`Em`, `ba`, `NAH`, `ka`, `ki`, `NGAL`, `mqa`, `LUX`, `ka`, `dha`] },
+          { speaker: `問`, seediq: `Nima ka embanah patas wa?`, zh: `紅色的書是誰的？`, syllables: [`Ni`, `MA`, `ka`, `em`, `ba`, `NAH`, `pa`, `TAS`, `wa`] },
+          { speaker: `答`, seediq: `Nemptusa ka embanah patas wa.`, zh: `紅色的書是老師的。`, syllables: [`Nem`, `ptu`, `SA`, `ka`, `em`, `ba`, `NAH`, `pa`, `TAS`, `wa`] }
+        ],
+        patterns: [
+          { seediq: `Niqan patas ka babaw ckuwi haw? — Ungac, ungac ana manu patas ka babaw ckuwi.`, zh: `桌上有書本嗎？— 沒有，桌上沒有任何書本。` },
+          { seediq: `Nima ka hawling mqalux nii haw? — Naku ka hawling mqalux wawa.`, zh: `這黑狗是誰的？— 那黑狗是我的。` },
+          { seediq: `Nnima ka nii? — Nbubu mu ka nii.`, zh: `這是誰的？— 這是我母親的。` }
+        ],
+        vocab: [
+          { word: `patas`, zh: `書；文字；書寫`, related: `sapah ptasan（學校）`, note: `名詞為書/字詞，動詞為書寫；sapah ptasan 即學習書寫之地。`, syllables: [`pa`, `TAS`] },
+          { word: `babaw`, zh: `上面；之後`, related: `—`, note: `空間作「上方」，時間介詞作「之後」。`, syllables: [`ba`, `BAW`] },
+          { word: `embanah`, zh: `紅色`, related: `kluwan rakaw（九種顏色）`, note: `九色：紅/橙/黃/綠/藍/紫/白/黑/棕。`, syllables: [`em`, `ba`, `NAH`] },
+          { word: `dha`, zh: `二；和`, related: `tru（三）`, note: `基數「二」，連接詞亦可作「和」。`, syllables: [`dha`] },
+          { word: `nima`, zh: `誰的`, related: `nemptusa（老師的）`, note: `所有格前綴 n- 加在人稱或疑問詞前。`, syllables: [`ni`, `MA`] }
+        ],
+        cultureTip: `全冊收束於「所有格前綴 n-」（nima 誰的、naku 我的、nbubu 媽媽的、nemptusa 老師的）與九種顏色詞，課後可使用政大原民中心電子書城掃描點讀複習。`
+      }
+    ];
+
+    const NINE_COLORS = [
+      { seediq: `embanah`, zh: `紅色`, cssVar: `--swatch-red`, sample: `Patas embanah（紅色的書）`, syllables: [`em`, `ba`, `NAH`] },
+      { seediq: `mumami`, zh: `橙色`, cssVar: `--swatch-orange`, sample: `Rakaw mumami（橙色）`, syllables: [`mu`, `ma`, `MI`] },
+      { seediq: `mubalung`, zh: `黃色`, cssVar: `--swatch-yellow`, sample: `Rakaw mubalung（黃色）`, syllables: [`mu`, `ba`, `LUNG`] },
+      { seediq: `empajiq`, zh: `綠色`, cssVar: `--swatch-green`, sample: `Rakaw empajiq（綠色）`, syllables: [`em`, `pa`, `JIQ`] },
+      { seediq: `mslingaw`, zh: `藍色`, cssVar: `--swatch-blue`, sample: `Rakaw mslingaw（藍色）`, syllables: [`ms`, `li`, `NGAW`] },
+      { seediq: `musayis`, zh: `紫色`, cssVar: `--swatch-purple`, sample: `Rakaw musayis（紫色）`, syllables: [`mu`, `sa`, `YIS`] },
+      { seediq: `bhawway`, zh: `白色`, cssVar: `--swatch-white`, sample: `Rakaw bhawway（白色）`, syllables: [`bhaw`, `WAY`] },
+      { seediq: `mqalux`, zh: `黑色`, cssVar: `--swatch-black`, sample: `Hawling mqalux（黑狗）`, syllables: [`mqa`, `LUX`] },
+      { seediq: `mdamay`, zh: `棕色`, cssVar: `--swatch-brown`, sample: `Rakaw mdamay（棕色）`, syllables: [`mda`, `MAY`] }
+    ];
+
+    const TPR_COMMANDS = [
+      { id: `heyyu`, cmd: `Heyyu haw!`, zh: `請起立！`, reply: `Iyaq, mheyyu ku.`, replyZh: `是，我起立。`, gesture: `雙手掌心朝上輕抬，全組整齊站起`, related: `關聯詞：tutuy（起來）` },
+      { id: `qbahang`, cmd: `Qbahang binaw!`, zh: `聽聽看！`, reply: `Iyaq, qbahang ku.`, replyZh: `是，我聽。`, gesture: `單手輕放耳旁做聆聽狀，保持安靜`, related: `例：Qbahang rngaw mu.（請聽我講）` },
+      { id: `rngaw`, cmd: `Rngaw binaw!`, zh: `說說看！`, reply: `Iyaq! Rngaw binaw.`, replyZh: `是！說說看。`, gesture: `手指輕點嘴唇前方，輪流開口唸出`, related: `例：Rngawi ku binaw haw?（請告訴我）` },
+      { id: `tluung`, cmd: `Tluung da!`, zh: `請坐下！`, reply: `Iyaq! Tluung ku da.`, replyZh: `是，我坐下。`, gesture: `雙手掌心朝下緩降，全組安穩坐回座位`, related: `關聯詞：ttama（坐著）` }
+    ];
+
+    const MYSTERY_BAG_ITEMS = [
+      { id: `ckuwi`, seediq: `Ckuwi ka nii.`, zh: `桌子（日語借詞）`, clue: `摸起來有四隻腳、平平大大的桌面，搬起來很重！`, weightSeediq: `Kiya yu! Shjil balay.`, weightZh: `是啊！很重。` },
+      { id: `ingpic`, seediq: `Ingpic ka nii.`, zh: `鉛筆（日語借詞）`, clue: `細細長長、有一頭尖尖可以寫字，非常輕巧！`, weightSeediq: `Ini shjil（slawkah）.`, weightZh: `不重（很輕）。` },
+      { id: `ssrus`, seediq: `Ssrus ka nii.`, zh: `橡皮擦（擦子）`, clue: `方方軟軟的，可以把寫錯的鉛筆字擦乾淨！`, weightSeediq: `Slawkah balay.`, weightZh: `非常輕。` },
+      { id: `lukus`, seediq: `Lukus ka nii.`, zh: `衣服`, clue: `布料軟軟的，穿起來非常暖和（Mawxul balay plkusan）！`, weightSeediq: `Ini shjil.`, weightZh: `不重。` },
+      { id: `kucu`, seediq: `Kucu ka nii.`, zh: `鞋子`, clue: `有鞋底跟鞋帶，穿在腳上走路，買起來很便宜（Mhnu balay briwun）！`, weightSeediq: `Ini shjil balay.`, weightZh: `不是很重。` },
+      { id: `patas`, seediq: `Patas ka nii.`, zh: `書本`, clue: `有很多頁可以翻開閱讀，一疊放著稍微有一點點重量！`, weightSeediq: `Shjil hari.`, weightZh: `有點重。` }
+    ];
+
+    const OCCUPATION_CARDS = [
+      { id: `emphahpuy`, seediq: `Emphahpuy ka heyya.`, zh: `廚師`, action: `雙手拿鍋鏟炒菜、聞一聞香味`, extra: `第 9 課課文主角媽媽的職業` },
+      { id: `emptusa`, seediq: `Emptusa ka heyya.`, zh: `老師`, action: `拿著課本與板書筆在黑板前教學生`, extra: `在學校 sapah ptasan 教學（Ni pklu tmwsa）` },
+      { id: `kanggoho`, seediq: `Kanggoho ka heyya.`, zh: `護士`, action: `幫同學量額溫、拿聽診器細心照顧`, extra: `在醫院 sapah spuhan 工作` },
+      { id: `ising`, seediq: `Ising ka heyya.`, zh: `醫生`, action: `仔細看診並開藥方給病人`, extra: `第 9 課句型練習職業` },
+      { id: `tmqsurux`, seediq: `Tmqsurux ka heyya.`, zh: `漁夫`, action: `做出拋漁網、拉釣竿捕魚的動作`, extra: `第 9 課句型：Manu qpahun na ka tama su?` },
+      { id: `pheyyu`, seediq: `Pheyyu smalu sapah.`, zh: `建造房子（建築工）`, action: `拿鐵鎚敲敲打打、疊起木樑蓋房子`, extra: `第 9 課補充會話職業` }
+    ];
+
+    const CHALLENGE_STAGES = [
+      {
+        stage: 1,
+        title: `第一關：禮儀問候關（L1, L2, L4）`,
+        prompt: `老師微笑走近說「Malu su haw?」接著問「Ima ka hangan su?」，小組應如何完整禮貌回應？`,
+        options: [
+          { text: `Malu ku balay! Matay Takis ka hangan mu, laqey matas ka yaku.`, correct: true },
+          { text: `Manu ka nii? Ckuwi ka nii.`, correct: false },
+          { text: `Heyyu haw! Tluung da!`, correct: false }
+        ],
+        feedbackOk: `過關！你們正確使用問候語「Malu ku balay」、自我姓名「ka hangan mu」與「laqey matas（學生）」！`
+      },
+      {
+        stage: 2,
+        title: `第二關：指令動作關（L3）`,
+        prompt: `小老師喊出「Qbahang binaw!」（聽聽看），合作小組應該做什麼動作並怎麼回答？`,
+        options: [
+          { text: `馬上坐下並說「Iyaq, tluung ku da.」`, correct: false },
+          { text: `單手放耳旁專心傾聽，回答「Iyaq, qbahang ku.」`, correct: true },
+          { text: `指著黑狗說「Mqalux rakaw na.」`, correct: false }
+        ],
+        feedbackOk: `過關！你們熟練聽懂課堂動作指令並用禮貌肯定詞「Iyaq」回應！`
+      },
+      {
+        stage: 3,
+        title: `第三關：教室探索關（L6, L7, L8, L10）`,
+        prompt: `桌上有一本紅色的書，老師問「Nima ka embanah patas wa?」（紅色的書是誰的？），哪一個回答完全正確？`,
+        options: [
+          { text: `Nemptusa ka embanah patas wa.（紅色的書是老師的。）`, correct: true },
+          { text: `Umalu ku hawling mu.（對狗用錯情感詞）`, correct: false },
+          { text: `Manu ka seejiq wa?（問人誤用 manu）`, correct: false }
+        ],
+        feedbackOk: `恭喜通關！你們掌握了所有格「nemptusa」、顏色「embanah」並避開了常見語法誤區！`
+      }
+    ];
+
+    /* =====================================================================
+       STATE & PERSISTENCE (Non-PII workshop state via notebookAppApi)
+       ===================================================================== */
+    const state = {
+      activeLessonId: 1,
+      unitFilter: `all`,
+      searchQuery: ``,
+      completedSessions: {},
+      practicedVocab: {},
+      activeActivityTab: `tpr`,
+      selectedTprId: `heyyu`,
+      mysteryRevealedId: `ckuwi`,
+      charadeCardId: `emphahpuy`,
+      targetColorSeediq: `embanah`,
+      passedChallenges: {},
+      challengeFeedback: {}
+    };
+
+    let audioCtx = null;
+
+    function playWarmChime(freq) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq || 523.25, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) {
+        /* Silent fallback if audio blocked */
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeLessonId: state.activeLessonId,
+            completedSessions: state.completedSessions,
+            practicedVocab: state.practicedVocab,
+            passedChallenges: state.passedChallenges
+          });
+        } catch (e) {
+          /* Ignore persistence failures gracefully */
+        }
+      }
+    }
+
+    async function restoreState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeLessonId) state.activeLessonId = saved.activeLessonId;
+            if (saved.completedSessions) state.completedSessions = saved.completedSessions;
+            if (saved.practicedVocab) state.practicedVocab = saved.practicedVocab;
+            if (saved.passedChallenges) state.passedChallenges = saved.passedChallenges;
+          }
+        } catch (e) {
+          /* Ignore */
+        }
+      }
+    }
+
+    /* =====================================================================
+       SVG SCENE GENERATOR (Accessible Traditional Chinese Alt Text)
+       Uses CSS custom property tokens for all fills & strokes.
+       ===================================================================== */
+    function buildLessonSvg(lesson) {
+      let inner = ``;
+      if (lesson.id === 1) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <circle cx="135" cy="82" r="24" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3"/>
+          <path d="M105 162 C105 125 165 125 165 162" fill="var(--primary)"/>
+          <path d="M168 100 L185 80" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="265" cy="82" r="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/>
+          <path d="M235 162 C235 125 295 125 295 162" fill="var(--data-4)"/>
+          <rect x="150" y="26" width="102" height="30" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="201" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">Malu su haw?</text>
+        `;
+      } else if (lesson.id === 2) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="44" y="34" width="130" height="86" rx="8" fill="var(--primary)" />
+          <text x="109" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">Sapah Ptasan</text>
+          <text x="109" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary-container)">Laqey matas</text>
+          <circle cx="240" cy="78" r="22" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3"/>
+          <path d="M214 156 C214 122 266 122 266 156" fill="var(--data-3)"/>
+          <circle cx="322" cy="84" r="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/>
+          <path d="M300 156 C300 128 344 128 344 156" fill="var(--primary)"/>
+        `;
+      } else if (lesson.id === 4) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="30" y="34" width="156" height="132" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="108" cy="74" r="20" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="108" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="var(--primary)">Ruc Ucing</text>
+          <text x="108" y="142" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">親子連名名牌</text>
+          <rect x="214" y="34" width="156" height="132" rx="12" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+          <circle cx="292" cy="74" r="20" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="292" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="var(--tertiary)">Matay Takis</text>
+          <text x="292" y="142" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">hangan mu（名字）</text>
+        `;
+      } else if (lesson.id === 3) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="30" y="32" width="160" height="62" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="110" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)">Heyyu haw!</text>
+          <text x="110" y="78" text-anchor="middle" font-size="13" fill="var(--on-primary-container)">請起立（↑）</text>
+          <rect x="210" y="32" width="160" height="62" rx="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="290" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">Qbahang binaw!</text>
+          <text x="290" y="78" text-anchor="middle" font-size="13" fill="var(--on-tertiary-container)">聽聽看</text>
+          <rect x="30" y="108" width="160" height="62" rx="10" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="110" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">Rngaw binaw!</text>
+          <text x="110" y="154" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">說說看</text>
+          <rect x="210" y="108" width="160" height="62" rx="10" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="290" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">Tluung da!</text>
+          <text x="290" y="154" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">請坐下（↓）</text>
+        `;
+      } else if (lesson.id === 5) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="30" y="32" width="155" height="136" rx="12" fill="var(--primary-container)"/>
+          <text x="108" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-primary-container)">Snaw（Siyac）</text>
+          <circle cx="84" cy="108" r="18" fill="var(--data-4)"/>
+          <circle cx="132" cy="108" r="18" fill="var(--data-4)"/>
+          <text x="108" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">yami / yamu</text>
+          <rect x="215" y="32" width="155" height="136" rx="12" fill="var(--tertiary-container)"/>
+          <text x="292" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-tertiary-container)">Qrijil（Iwal）</text>
+          <circle cx="268" cy="108" r="18" fill="var(--data-3)"/>
+          <circle cx="316" cy="108" r="18" fill="var(--data-3)"/>
+          <text x="292" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">dqrijil nami</text>
+        `;
+      } else if (lesson.id === 6) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <ellipse cx="200" cy="126" rx="54" ry="30" fill="var(--swatch-black)"/>
+          <circle cx="248" cy="96" r="22" fill="var(--swatch-black)"/>
+          <polygon points="234,80 242,56 254,78" fill="var(--swatch-black)"/>
+          <polygon points="256,80 268,58 272,84" fill="var(--swatch-black)"/>
+          <circle cx="255" cy="92" r="3" fill="var(--background)"/>
+          <path d="M148 118 Q126 94 134 78" stroke="var(--swatch-black)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <rect x="164" y="148" width="10" height="24" rx="4" fill="var(--swatch-black)"/>
+          <rect x="224" y="148" width="10" height="24" rx="4" fill="var(--swatch-black)"/>
+          <text x="90" y="60" font-size="15" font-weight="700" fill="var(--primary)">Hawling mqalux</text>
+          <text x="90" y="82" font-size="13" fill="var(--on-surface-variant)">kingal（一隻黑狗）</text>
+        `;
+      } else if (lesson.id === 7) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="34" y="38" width="146" height="122" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="107" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)">Nii heyni（近處）</text>
+          <rect x="64" y="88" width="84" height="14" rx="4" fill="var(--tertiary)"/>
+          <polygon points="148,88 164,95 148,102" fill="var(--on-surface)"/>
+          <text x="107" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">ingpic（鉛筆）</text>
+          <rect x="220" y="38" width="146" height="122" rx="10" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="293" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">Wawa（遠處）</text>
+          <rect x="268" y="84" width="50" height="28" rx="6" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="293" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">ssrus（橡皮擦）</text>
+        `;
+      } else if (lesson.id === 8) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="85" y="74" width="230" height="22" rx="6" fill="var(--tertiary)"/>
+          <rect x="105" y="96" width="18" height="66" rx="4" fill="var(--swatch-brown)"/>
+          <rect x="277" y="96" width="18" height="66" rx="4" fill="var(--swatch-brown)"/>
+          <text x="200" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="var(--primary)">Ckuwi ka nii.（Shjil balay!）</text>
+          <text x="200" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">桌子（日語借詞）｜很重 vs. 輕 slawkah</text>
+        `;
+      } else if (lesson.id === 9) {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <circle cx="135" cy="90" r="28" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="3"/>
+          <path d="M112 62 C112 42 158 42 158 62 Z" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M95 162 C95 126 175 126 175 162" fill="var(--primary)"/>
+          <text x="276" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="var(--primary)">Bubu mu</text>
+          <text x="276" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-surface)">Emphahpuy（廚師）</text>
+          <text x="276" y="132" text-anchor="middle" font-size="13" fill="var(--on-surface-variant)">Manu qpahun na?</text>
+        `;
+      } else {
+        inner = `
+          <rect x="14" y="14" width="372" height="172" rx="14" fill="var(--surface-container-low)"/>
+          <rect x="64" y="122" width="272" height="18" rx="4" fill="var(--swatch-brown)"/>
+          <rect x="92" y="64" width="54" height="58" rx="6" fill="var(--swatch-red)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="119" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">embanah</text>
+          <rect x="172" y="64" width="54" height="58" rx="6" fill="var(--swatch-black)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="199" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">mqalux</text>
+          <rect x="248" y="64" width="54" height="58" rx="6" fill="var(--swatch-black)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="275" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">mqalux</text>
+          <text x="200" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="var(--primary)">Babaw ckuwi：1 紅 2 黑（Nemptusa）</text>
+        `;
+      }
+      return `<svg viewBox="0 0 400 200" role="img" aria-label="${lesson.sceneAlt}">${inner}</svg>`;
+    }
+
+    /* =====================================================================
+       INTERACTIVE HANDLERS (Hoisted function declarations)
+       ===================================================================== */
+    function renderAll() {
+      renderKpis();
+      renderAlmanacStrip();
+      renderCurriculumTable();
+      renderLessonSelectorPills();
+      renderLessonStage();
+      renderActivityStage();
+      renderVocabIndex();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderKpis() {
+      const doneCount = Object.values(state.completedSessions).filter(Boolean).length;
+      const passedCount = Object.values(state.passedChallenges).filter(Boolean).length;
+      const pText = document.getElementById(`kpi-progress-text`);
+      const cText = document.getElementById(`kpi-challenge-text`);
+      if (pText) pText.textContent = `${doneCount} / 20 節已完成`;
+      if (cText) cText.textContent = `期末闖關：${passedCount} / 3 關`;
+    }
+
+    function renderAlmanacStrip() {
+      const container = document.getElementById(`almanac-strip-cells`);
+      if (!container) return;
+      container.innerHTML = LESSONS.map((l) => {
+        const isActive = l.id === state.activeLessonId;
+        const unitCls = `u${l.unit}`;
+        return `
+          <button type="button"
+            class="almanac-btn ${unitCls}"
+            aria-pressed="${isActive ? `true` : `false`}"
+            onclick="selectLesson(${l.id}, true)">
+            <span>第 ${l.id} 課</span>
+            <span class="almanac-btn-sub">${l.sessions}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function setUnitFilter(unitVal) {
+      state.unitFilter = unitVal;
+      const buttons = document.querySelectorAll(`[data-unit-filter]`);
+      buttons.forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.unitFilter === unitVal ? `true` : `false`);
+      });
+      renderCurriculumTable();
+      renderVocabIndex();
+    }
+
+    function handleSearchChange(val) {
+      state.searchQuery = (val || ``).trim().toLowerCase();
+      renderCurriculumTable();
+      renderVocabIndex();
+    }
+
+    function clearSearch() {
+      state.searchQuery = ``;
+      const inp = document.getElementById(`global-search-input`);
+      if (inp) inp.value = ``;
+      renderCurriculumTable();
+      renderVocabIndex();
+    }
+
+    function matchesFilter(lesson) {
+      if (state.unitFilter !== `all` && String(lesson.unit) !== state.unitFilter) {
+        return false;
+      }
+      if (!state.searchQuery) return true;
+      const q = state.searchQuery;
+      const blob = [
+        lesson.unitName,
+        lesson.titleSeediq,
+        lesson.titleZh,
+        lesson.s1Flow,
+        lesson.s2Flow,
+        lesson.featuredGame,
+        lesson.cultureTip,
+        ...lesson.dialogues.map((d) => `${d.seediq} ${d.zh}`),
+        ...lesson.vocab.map((v) => `${v.word} ${v.zh} ${v.related} ${v.note}`)
+      ].join(` `).toLowerCase();
+      return blob.includes(q);
+    }
+
+    function renderCurriculumTable() {
+      const tbody = document.getElementById(`curriculum-table-body`);
+      if (!tbody) return;
+      const filtered = LESSONS.filter(matchesFilter);
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: var(--space-xl);">
+              找不到符合「${state.searchQuery}」的課程或活動，請清除搜尋或切換單元篩選。
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      tbody.innerHTML = filtered.map((l) => {
+        const s1Done = Boolean(state.completedSessions[l.sessionIds[0]]);
+        const s2Done = Boolean(state.completedSessions[l.sessionIds[1]]);
+        return `
+          <tr>
+            <td>
+              <span class="unit-tag u${l.unit}">${l.unitName}</span>
+              <div style="font-weight: 700; margin-top: 6px;">第 ${l.id} 課（${l.sessions}）</div>
+            </td>
+            <td>
+              <div style="font-family: var(--font-latin); font-weight: 700; color: var(--primary);">${l.titleSeediq}</div>
+              <div style="font-weight: 700;">${l.titleZh}</div>
+              <div style="font-size: 0.9375rem; color: var(--tertiary); margin-top: 4px;">遊戲：${l.featuredGame}</div>
+            </td>
+            <td>${l.s1Flow}</td>
+            <td>${l.s2Flow}</td>
+            <td>
+              <div class="session-check-group">
+                <button type="button" class="session-toggle-btn" aria-pressed="${s1Done ? `true` : `false`}" onclick="toggleSessionDone(${l.sessionIds[0]})">
+                  <span>第 ${l.sessionIds[0]} 節</span>
+                  <span>${s1Done ? `已完成` : `未檢核`}</span>
+                </button>
+                <button type="button" class="session-toggle-btn" aria-pressed="${s2Done ? `true` : `false`}" onclick="toggleSessionDone(${l.sessionIds[1]})">
+                  <span>第 ${l.sessionIds[1]} 節</span>
+                  <span>${s2Done ? `已完成` : `未檢核`}</span>
+                </button>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="btn btn-primary" onclick="selectLesson(${l.id}, true)">
+                開啟第 ${l.id} 課
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function toggleSessionDone(sessionNum) {
+      state.completedSessions[sessionNum] = !state.completedSessions[sessionNum];
+      renderKpis();
+      renderCurriculumTable();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設進度`;
+      state.completedSessions = {};
+      state.practicedVocab = {};
+      state.passedChallenges = {};
+      state.challengeFeedback = {};
+      renderAll();
+      persistState();
+    }
+
+    function selectLesson(lessonId, shouldScroll) {
+      state.activeLessonId = lessonId;
+      renderAlmanacStrip();
+      renderLessonSelectorPills();
+      renderLessonStage();
+      persistState();
+      if (shouldScroll) {
+        const target = document.getElementById(`sec-lesson-stage`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderLessonSelectorPills() {
+      const container = document.getElementById(`lesson-selector-pills`);
+      if (!container) return;
+      container.innerHTML = LESSONS.map((l) => {
+        const active = l.id === state.activeLessonId;
+        return `
+          <button type="button"
+            class="btn btn-secondary"
+            aria-pressed="${active ? `true` : `false`}"
+            onclick="selectLesson(${l.id}, false)">
+            第 ${l.id} 課：${l.titleZh}
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function speakSyllableCue(phrase, meaning, syllablesArr, itemId) {
+      playWarmChime(587.33);
+      const phraseEl = document.getElementById(`pronounce-phrase`);
+      const meaningEl = document.getElementById(`pronounce-meaning`);
+      const chipsBox = document.getElementById(`syllable-chips-box`);
+
+      if (phraseEl) phraseEl.textContent = phrase;
+      if (meaningEl) meaningEl.textContent = `中文意義：${meaning}（大寫音節為建議重音拍點）`;
+      if (chipsBox) {
+        chipsBox.innerHTML = (syllablesArr || []).map((syl, idx) =>
+          `<span class="syllable-chip" id="syl-chip-${idx}">${syl}</span>`
+        ).join(``);
+      }
+
+      /* Animate syllable beat rhythm gently */
+      (syllablesArr || []).forEach((_, idx) => {
+        setTimeout(() => {
+          const chip = document.getElementById(`syl-chip-${idx}`);
+          if (chip) {
+            chip.classList.add(`is-beat`);
+            setTimeout(() => chip.classList.remove(`is-beat`), 340);
+          }
+        }, idx * 280);
+      });
+
+      /* Highlight clicked dialogue row briefly */
+      if (itemId) {
+        const row = document.getElementById(itemId);
+        if (row) {
+          document.querySelectorAll(`.dialogue-item.is-speaking`).forEach((el) => el.classList.remove(`is-speaking`));
+          row.classList.add(`is-speaking`);
+        }
+      }
+    }
+
+    function clickDialogue(lessonId, idx) {
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson || !lesson.dialogues[idx]) return;
+      const d = lesson.dialogues[idx];
+      speakSyllableCue(d.seediq, d.zh, d.syllables, `dlg-${lessonId}-${idx}`);
+    }
+
+    function clickFlashcard(lessonId, vIdx) {
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson || !lesson.vocab[vIdx]) return;
+      const v = lesson.vocab[vIdx];
+      const key = `${lessonId}-${vIdx}`;
+      state.practicedVocab[key] = true;
+      speakSyllableCue(v.word, `${v.zh}（${v.related !== `—` ? `關聯詞：${v.related}` : `核心生詞`}）`, v.syllables, null);
+      renderLessonStage();
+      persistState();
+    }
+
+    function renderLessonStage() {
+      const lesson = LESSONS.find((l) => l.id === state.activeLessonId) || LESSONS[0];
+      const listenPanel = document.getElementById(`stage-listen-panel`);
+      const vocabPanel = document.getElementById(`stage-vocab-panel`);
+      if (!listenPanel || !vocabPanel) return;
+
+      listenPanel.innerHTML = `
+        <div class="lesson-banner">
+          <div>
+            <span class="unit-tag u${lesson.unit}">${lesson.unitName}｜${lesson.sessions}</span>
+            <h3 class="lesson-seediq-title" style="margin-top: 6px;">${lesson.titleSeediq}</h3>
+            <p class="lesson-zh-title">${lesson.titleZh}</p>
+          </div>
+          <span class="kicker">聽一聽（課文情境）</span>
+        </div>
+
+        <div class="scene-illustration">
+          ${buildLessonSvg(lesson)}
+        </div>
+
+        <div class="dialogue-list" aria-label="第 ${lesson.id} 課課文對話">
+          ${lesson.dialogues.map((d, idx) => `
+            <div class="dialogue-item" id="dlg-${lesson.id}-${idx}">
+              <div>
+                <p class="dialogue-seediq"><span class="speaker-pill">${d.speaker}</span>${d.seediq}</p>
+                <p class="dialogue-zh">${d.zh}</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="clickDialogue(${lesson.id}, ${idx})" aria-label="點讀課文：${d.seediq}">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                點讀
+              </button>
+            </div>
+          `).join(``)}
+        </div>
+
+        <div class="pattern-box">
+          <strong>句型練習與補充會話（第 2 節教學重點）</strong>
+          ${lesson.patterns.map((p) => `
+            <div>
+              <span style="font-family: var(--font-latin); font-weight: 700; color: var(--primary);">${p.seediq}</span><br>
+              <span style="color: var(--on-surface-variant);">${p.zh}</span>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+
+      vocabPanel.innerHTML = `
+        <div class="lesson-banner">
+          <div>
+            <span class="kicker">學一學（單字與關聯詞點讀卡）</span>
+            <h3 style="margin: 4px 0 0 0; font-size: var(--subhead-size);">點擊字卡聽木琴節拍與看例句</h3>
+          </div>
+        </div>
+
+        <div class="flashcard-grid">
+          ${lesson.vocab.map((v, idx) => {
+            const practiced = Boolean(state.practicedVocab[`${lesson.id}-${idx}`]);
+            return `
+              <button type="button"
+                class="flashcard"
+                aria-pressed="${practiced ? `true` : `false`}"
+                onclick="clickFlashcard(${lesson.id}, ${idx})">
+                <div>
+                  <div class="flashcard-word">${v.word}</div>
+                  <div class="flashcard-meaning">${v.zh}</div>
+                </div>
+                ${v.related !== `—` ? `<span class="flashcard-related">關聯詞：${v.related}</span>` : ``}
+                <div class="flashcard-note">${v.note}</div>
+              </button>
+            `;
+          }).join(``)}
+        </div>
+
+        <div class="pattern-box" style="border-left-color: var(--primary);">
+          <strong>教案特色活動與文化提醒</strong>
+          <div><strong>特色遊戲：</strong>${lesson.featuredGame}</div>
+          <div><strong>文化與語法：</strong>${lesson.cultureTip}</div>
+        </div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =====================================================================
+       SECTION 3: CLASSROOM ACTIVITIES & 3-STAGE CHALLENGE
+       ===================================================================== */
+    function switchActivityTab(tabName) {
+      state.activeActivityTab = tabName;
+      document.querySelectorAll(`[data-act-tab]`).forEach((btn) => {
+        const active = btn.dataset.actTab === tabName;
+        btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      renderActivityStage();
+    }
+
+    function selectTprCommand(id) {
+      state.selectedTprId = id;
+      const item = TPR_COMMANDS.find((t) => t.id === id);
+      if (item) speakSyllableCue(item.cmd, item.zh, item.cmd.split(` `), null);
+      renderActivityStage();
+    }
+
+    function drawMysteryBagItem() {
+      const idx = Math.floor(Math.random() * MYSTERY_BAG_ITEMS.length);
+      state.mysteryRevealedId = MYSTERY_BAG_ITEMS[idx].id;
+      playWarmChime(659.25);
+      renderActivityStage();
+    }
+
+    function selectMysteryItem(id) {
+      state.mysteryRevealedId = id;
+      const item = MYSTERY_BAG_ITEMS.find((m) => m.id === id);
+      if (item) playWarmChime(523.25);
+      renderActivityStage();
+    }
+
+    function drawCharadeCard() {
+      const idx = Math.floor(Math.random() * OCCUPATION_CARDS.length);
+      state.charadeCardId = OCCUPATION_CARDS[idx].id;
+      playWarmChime(659.25);
+      renderActivityStage();
+    }
+
+    function selectCharadeCard(id) {
+      state.charadeCardId = id;
+      playWarmChime(523.25);
+      renderActivityStage();
+    }
+
+    function pickRandomTargetColor() {
+      const idx = Math.floor(Math.random() * NINE_COLORS.length);
+      state.targetColorSeediq = NINE_COLORS[idx].seediq;
+      const c = NINE_COLORS[idx];
+      speakSyllableCue(c.seediq, c.zh, c.syllables, null);
+      renderActivityStage();
+    }
+
+    function selectColorChip(seediq) {
+      state.targetColorSeediq = seediq;
+      const c = NINE_COLORS.find((x) => x.seediq === seediq);
+      if (c) speakSyllableCue(c.seediq, c.zh, c.syllables, null);
+      renderActivityStage();
+    }
+
+    function answerChallenge(stageNum, optIdx) {
+      const st = CHALLENGE_STAGES.find((s) => s.stage === stageNum);
+      if (!st || !st.options[optIdx]) return;
+      const opt = st.options[optIdx];
+      if (opt.correct) {
+        state.passedChallenges[stageNum] = true;
+        state.challengeFeedback[stageNum] = { ok: true, msg: st.feedbackOk, selected: optIdx };
+        playWarmChime(783.99);
+      } else {
+        state.challengeFeedback[stageNum] = { ok: false, msg: `再想一想！請對照課本句型與文化提醒再試一次。`, selected: optIdx };
+        playWarmChime(329.63);
+      }
+      renderKpis();
+      renderActivityStage();
+      persistState();
+    }
+
+    function renderActivityStage() {
+      const stage = document.getElementById(`activity-stage-content`);
+      if (!stage) return;
+
+      if (state.activeActivityTab === `tpr`) {
+        const current = TPR_COMMANDS.find((t) => t.id === state.selectedTprId) || TPR_COMMANDS[0];
+        stage.innerHTML = `
+          <div>
+            <span class="kicker">第 3 課特色活動｜全身反應教學（TPR）</span>
+            <h3 style="margin: 4px 0 0 0;">「老師說（Emptusa rngaw）」動作指令台</h3>
+            <p style="margin: 6px 0 0 0;">教師或小組「小老師」點擊任一張指令卡，全組須於 3 秒內做出對應動作並齊聲用禮貌肯定詞「Iyaq」回應！</p>
+          </div>
+          <div class="activity-grid">
+            ${TPR_COMMANDS.map((t) => `
+              <button type="button" class="action-card ${t.id === current.id ? `is-selected` : ``}" onclick="selectTprCommand('${t.id}')">
+                <strong style="font-family: var(--font-latin); font-size: 1.25rem; color: var(--primary);">${t.cmd}</strong>
+                <span style="font-weight: 700;">${t.zh}</span>
+                <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">${t.related}</span>
+              </button>
+            `).join(``)}
+          </div>
+          <div class="card is-leaf-highlight" role="status" aria-live="polite">
+            <div class="kpi-label">小老師指令演示中</div>
+            <p style="margin: 4px 0;"><strong>動作指引：</strong>${current.gesture}</p>
+            <p style="margin: 0;"><strong>學生禮貌回應：</strong><span style="font-family: var(--font-latin); font-weight: 700;">${current.reply}</span>（${current.replyZh}）</p>
+          </div>
+        `;
+      } else if (state.activeActivityTab === `bag`) {
+        const item = MYSTERY_BAG_ITEMS.find((m) => m.id === state.mysteryRevealedId) || MYSTERY_BAG_ITEMS[0];
+        stage.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <span class="kicker">第 8 課特色活動｜觸覺探索與輕重描述</span>
+              <h3 style="margin: 4px 0 0 0;">「神祕袋摸摸看」猜物品與輕重接龍</h3>
+              <p style="margin: 6px 0 0 0;">請小組代表觸摸神祕袋（或隨機抽題），先讀觸覺線索再用「Manu ka nii?」與「Shjil balay haw?」問答。</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="drawMysteryBagItem()">
+              <i data-lucide="shuffle" aria-hidden="true"></i> 隨機抽出神祕物品
+            </button>
+          </div>
+          <div class="card is-leaf-highlight" role="status" aria-live="polite">
+            <div class="kpi-label">目前神祕袋線索</div>
+            <p style="margin: 4px 0; font-size: 1.125rem;"><strong>觸覺提示：</strong>${item.clue}</p>
+            <p style="margin: 4px 0;"><strong>問答正解：</strong><span style="font-family: var(--font-latin); font-weight: 700;">${item.seediq}</span>（${item.zh}）</p>
+            <p style="margin: 0;"><strong>輕重判斷：</strong><span style="font-family: var(--font-latin); font-weight: 700;">${item.weightSeediq}</span>（${item.weightZh}）</p>
+          </div>
+          <div class="activity-grid">
+            ${MYSTERY_BAG_ITEMS.map((m) => `
+              <button type="button" class="action-card ${m.id === item.id ? `is-selected` : ``}" onclick="selectMysteryItem('${m.id}')">
+                <strong style="font-family: var(--font-latin); color: var(--primary);">${m.seediq}</strong>
+                <span>${m.zh}</span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      } else if (state.activeActivityTab === `charades`) {
+        const card = OCCUPATION_CARDS.find((o) => o.id === state.charadeCardId) || OCCUPATION_CARDS[0];
+        stage.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <span class="kicker">第 9 課特色活動｜家庭與行業認知</span>
+              <h3 style="margin: 4px 0 0 0;">「職業比手畫腳」抽卡挑戰</h3>
+              <p style="margin: 6px 0 0 0;">A 問「Manu qpahun na ka heyya?」，B 依下方動作演出，C 回答正確職業！</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="drawCharadeCard()">
+              <i data-lucide="shuffle" aria-hidden="true"></i> 抽取下一張職業卡
+            </button>
+          </div>
+          <div class="card is-leaf-highlight" role="status" aria-live="polite">
+            <div class="kpi-label">演出題目卡</div>
+            <p style="margin: 4px 0; font-size: 1.25rem; font-weight: 700;">表演動作：${card.action}</p>
+            <p style="margin: 4px 0;"><strong>族語解答：</strong><span style="font-family: var(--font-latin); font-weight: 700;">${card.seediq}</span>（${card.zh}）</p>
+            <p style="margin: 0;"><strong>課文脈絡：</strong>${card.extra}</p>
+          </div>
+          <div class="activity-grid">
+            ${OCCUPATION_CARDS.map((o) => `
+              <button type="button" class="action-card ${o.id === card.id ? `is-selected` : ``}" onclick="selectCharadeCard('${o.id}')">
+                <strong style="font-family: var(--font-latin); color: var(--primary);">${o.seediq}</strong>
+                <span>${o.zh}</span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      } else if (state.activeActivityTab === `colors`) {
+        const target = NINE_COLORS.find((c) => c.seediq === state.targetColorSeediq) || NINE_COLORS[0];
+        stage.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <span class="kicker">第 10 課特色活動｜Kluwan rakaw 九種顏色探索</span>
+              <h3 style="margin: 4px 0 0 0;">「教室顏色快找」九色點讀色卡</h3>
+              <p style="margin: 6px 0 0 0;">老師隨機喊出顏色，合作小組在教室內指出相同顏色的書本或文具並說出族語名稱！</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="pickRandomTargetColor()">
+              <i data-lucide="palette" aria-hidden="true"></i> 隨機喊出目標顏色
+            </button>
+          </div>
+          <div class="card is-leaf-highlight" role="status" aria-live="polite">
+            <div class="kpi-label">目前教室尋色任務</div>
+            <p style="margin: 4px 0; font-size: 1.25rem; font-weight: 700;">
+              請找出「<span style="font-family: var(--font-latin);">${target.seediq}</span>（${target.zh}）」的物品！
+            </p>
+            <p style="margin: 0;">例句參考：${target.sample}</p>
+          </div>
+          <div class="color-grid">
+            ${NINE_COLORS.map((c) => `
+              <button type="button" class="color-chip-btn ${c.seediq === target.seediq ? `is-target` : ``}" onclick="selectColorChip('${c.seediq}')">
+                <span class="color-dot" style="background: var(${c.cssVar});" aria-hidden="true"></span>
+                <span>
+                  <span style="font-family: var(--font-latin); display: block;">${c.seediq}</span>
+                  <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">${c.zh}</span>
+                </span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      } else {
+        const passedNum = Object.values(state.passedChallenges).filter(Boolean).length;
+        stage.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <span class="kicker">第 20 節期末總結評量｜3–4 人合作小組共答</span>
+              <h3 style="margin: 4px 0 0 0;">第一階「期末素養闖關大挑戰」（已通過 ${passedNum} / 3 關）</h3>
+              <p style="margin: 6px 0 0 0;">整合第 1 至第 10 課聽說讀與文化語法知識。本闖關全程免登入，僅記錄本機匿名通關印記。</p>
+            </div>
+          </div>
+          <div class="challenge-stages">
+            ${CHALLENGE_STAGES.map((st) => {
+              const passed = Boolean(state.passedChallenges[st.stage]);
+              const fb = state.challengeFeedback[st.stage];
+              return `
+                <article class="stage-card ${passed ? `is-passed` : ``}">
+                  <div class="kpi-label">${passed ? `已過關` : `挑戰中`}</div>
+                  <h4 style="margin: 0; font-size: var(--subhead-size);">${st.title}</h4>
+                  <p style="margin: 0;">${st.prompt}</p>
+                  <div class="quiz-options">
+                    ${st.options.map((opt, oIdx) => {
+                      let cls = `quiz-opt-btn`;
+                      if (fb && fb.selected === oIdx) {
+                        cls += opt.correct ? ` is-correct` : ` is-wrong`;
+                      }
+                      return `
+                        <button type="button" class="${cls}" onclick="answerChallenge(${st.stage}, ${oIdx})">
+                          ${opt.text}
+                        </button>
+                      `;
+                    }).join(``)}
+                  </div>
+                  ${fb ? `<div role="status" aria-live="polite" style="font-weight: 700; color: ${fb.ok ? `var(--positive)` : `var(--error)`};">${fb.msg}</div>` : ``}
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderVocabIndex() {
+      const tbody = document.getElementById(`vocab-index-body`);
+      if (!tbody) return;
+      const rows = [];
+      LESSONS.forEach((l) => {
+        if (state.unitFilter !== `all` && String(l.unit) !== state.unitFilter) return;
+        l.vocab.forEach((v, vIdx) => {
+          const textBlob = `第${l.id}課 ${l.titleZh} ${v.word} ${v.zh} ${v.related} ${v.note}`.toLowerCase();
+          if (state.searchQuery && !textBlob.includes(state.searchQuery)) return;
+          rows.push(`
+            <tr>
+              <td><strong>第 ${l.id} 課</strong><br><span style="font-size: 0.875rem; color: var(--on-surface-variant);">${l.titleZh}</span></td>
+              <td style="font-family: var(--font-latin); font-weight: 700; color: var(--primary);">${v.word}</td>
+              <td><strong>${v.zh}</strong></td>
+              <td>
+                ${v.related !== `—` ? `<div><strong>關聯詞：</strong>${v.related}</div>` : ``}
+                <div style="color: var(--on-surface-variant);">${v.note}</div>
+              </td>
+              <td>
+                <button type="button" class="btn btn-secondary" onclick="clickVocabIndexRow(${l.id}, ${vIdx})" aria-label="點讀單字 ${v.word}">
+                  點讀
+                </button>
+              </td>
+            </tr>
+          `);
+        });
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: var(--space-lg);">沒有符合條件的生詞，請調整篩選或搜尋字串。</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.join(``);
+      }
+    }
+
+    function clickVocabIndexRow(lessonId, vIdx) {
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson || !lesson.vocab[vIdx]) return;
+      const v = lesson.vocab[vIdx];
+      speakSyllableCue(v.word, v.zh, v.syllables, null);
+      const bar = document.getElementById(`pronounce-status-bar`);
+      if (bar) bar.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      await restoreState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
